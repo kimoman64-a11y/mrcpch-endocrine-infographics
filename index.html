@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endocrine, Growth & Puberty — MRCPCH Part 1 Infographics</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5b6478; --line:#e3e7ef; --bg:#f4f6fa; --card:#fff;
+  --teal:#0f8b8d; --teal-50:#e6f5f5;
+  --indigo:#3b4cca; --indigo-50:#eceefe;
+  --rose:#c2185b; --rose-50:#fdecf3;
+  --amber:#b26a00; --amber-50:#fff4e0;
+  --green:#2e7d32; --green-50:#e9f5ea;
+  --violet:#6a3fb5; --violet-50:#f1ecfb;
+  --red:#c62828;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{position:sticky;top:0;z-index:10;background:#1d2433;color:#fff;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.2px}
+header.top h1 span{opacity:.65;font-weight:400}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav button{border:0;background:#2e3850;color:#dfe5f3;padding:7px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+nav button:hover{background:#3c4866}
+nav button.on{background:#fff;color:#1d2433;font-weight:600}
+nav button.print{background:transparent;border:1px solid #56627f}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+.sheet{display:none}
+.sheet.on{display:block}
+.sheet-head{display:flex;align-items:flex-end;gap:16px;margin:0 0 16px;padding-bottom:12px;border-bottom:3px solid var(--accent,var(--teal))}
+.sheet-num{font-size:44px;font-weight:800;line-height:1;color:var(--accent,var(--teal));opacity:.9}
+.sheet-head h2{margin:0;font-size:26px;line-height:1.15}
+.sheet-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.span2{grid-column:span 2}.span3{grid-column:span 3}.spanall{grid-column:1/-1}
+@media (max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}.span2,.span3{grid-column:auto}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.card h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent,var(--teal))}
+.card h4{margin:10px 0 4px;font-size:14px}
+.card p{margin:4px 0}
+.card ul{margin:4px 0;padding-left:18px}
+.card li{margin:2px 0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:6px;vertical-align:middle}
+.exam{background:var(--red);color:#fff}
+.card .exam{position:absolute;top:12px;right:12px}
+.hook{background:var(--amber-50);border:1px dashed #e0a84a;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px}
+.hook b{color:var(--amber)}
+.warn{background:#fff6f6;border-left:4px solid var(--red);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.key{background:var(--accent-50,var(--teal-50));border-radius:10px;padding:10px 12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#fafbfd}
+td b{color:var(--ink)}
+.mn{font-weight:700;color:var(--amber);white-space:nowrap}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12.5px;margin:2px 3px 2px 0;background:var(--accent-50,var(--teal-50));color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow .st{background:var(--accent-50,var(--teal-50));border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-weight:600;font-size:13.5px}
+.flow .ar{color:var(--muted);font-weight:700}
+.big{font-size:28px;font-weight:800;line-height:1;color:var(--accent,var(--teal))}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat small{color:var(--muted);font-size:12.5px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs>div{border-radius:10px;padding:10px 12px}
+.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}
+.muted{color:var(--muted)}
+.c-teal{--accent:var(--teal);--accent-50:var(--teal-50)}
+.c-indigo{--accent:var(--indigo);--accent-50:var(--indigo-50)}
+.c-rose{--accent:var(--rose);--accent-50:var(--rose-50)}
+.c-amber{--accent:var(--amber);--accent-50:var(--amber-50)}
+.c-green{--accent:var(--green);--accent-50:var(--green-50)}
+.c-violet{--accent:var(--violet);--accent-50:var(--violet-50)}
+.bar{display:flex;height:38px;border-radius:8px;overflow:hidden;font-size:12.5px;font-weight:700;color:#fff}
+.bar>div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px}
+svg text{font-family:inherit}
+footer{max-width:1180px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:12.5px}
+@media print{
+  header.top,nav{display:none}
+  body{background:#fff;font-size:12.5px}
+  main{padding:0;max-width:none}
+  .sheet{display:block!important;break-after:page}
+  .card{break-inside:avoid}
+  .g2,.g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .span3{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Endocrine · Growth · Puberty <span>— MRCPCH Part 1 (FOP/TAS) infographics</span></h1>
+  <nav id="nav">
+    <button data-s="s0" class="on">★ High-yield</button>
+    <button data-s="s1">1 · Hormones &amp; receptors</button>
+    <button data-s="s2">2 · Hypothalamus &amp; pituitary</button>
+    <button data-s="s3">3 · Investigations</button>
+    <button data-s="s4">4 · Growth</button>
+    <button data-s="s5">5 · Puberty</button>
+    <button class="print" onclick="window.print()">Print all</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ 0. HIGH-YIELD OVERVIEW ============ -->
+<section class="sheet on c-rose" id="s0">
+  <div class="sheet-head"><div class="sheet-num">★</div><div><h2>High-yield map &amp; study plan</h2><p>What the exam keeps asking, and where to study it</p></div></div>
+  <div class="grid g3">
+    <div class="card span2">
+      <h3>Common exam topics</h3>
+      <p class="muted">"Every word can be a question, but…" — these come up again and again:</p>
+      <div class="grid g2" style="gap:6px 18px;margin-top:6px">
+        <ol style="margin:0;padding-left:20px">
+          <li>Glucagon secretion</li>
+          <li>HLA association for DM</li>
+          <li>Individual hormones — site of secretion &amp; control</li>
+          <li>Congenital adrenal hyperplasia</li>
+          <li>Dexamethasone suppression tests</li>
+          <li>Adrenal crisis</li>
+        </ol>
+        <ol start="7" style="margin:0;padding-left:20px">
+          <li>Cushing</li>
+          <li>Delayed puberty</li>
+          <li>Hashimoto's &amp; Graves</li>
+          <li>Precocious puberty in a boy</li>
+          <li>DDx of vitamin D deficiency rickets</li>
+        </ol>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Study plan</h3>
+      <ol style="margin:0;padding-left:20px">
+        <li>Handout + video (2 parts)</li>
+        <li><b>Illustrated</b> textbook; spot-study where indicated</li>
+        <li>Illustrated Questions ch.12 — 10 easy Qs, pp.70–73</li>
+        <li>Guidelines</li>
+        <li>Clinical case Qs — <b>TAS</b> 12–16 · <b>FOP</b> 19, 34, 41</li>
+        <li>PasTest</li>
+      </ol>
+    </div>
+
+    <div class="card c-indigo">
+      <h3>Signalling one-liners</h3>
+      <ul>
+        <li>Peptide/amine → <b>surface</b> receptor → 2nd messenger, t½ minutes</li>
+        <li>Steroid + thyroxine → <b>intracellular</b> receptor → DNA, t½ hours</li>
+        <li>GH &amp; insulin → <b>tyrosine kinase</b> receptors</li>
+        <li>Somatostatin → <b>Gi</b>; most others → Gs</li>
+      </ul>
+    </div>
+    <div class="card c-indigo">
+      <h3>Receptor disorders <span class="tag exam">Many exam Qs</span></h3>
+      <ul style="margin-top:22px">
+        <li>G-protein: <b>McCune–Albright</b></li>
+        <li>Receptor resistance: <b>vit D-resistant rickets</b> — hormone ↑, picture of deficiency</li>
+        <li>Nuclear receptor mutation: <b>pseudohypoparathyroidism</b></li>
+      </ul>
+    </div>
+    <div class="card c-violet">
+      <h3>Puberty decoder</h3>
+      <ul>
+        <li>Breast, red→pink mucosa, labia minora → <b>oestrogen</b></li>
+        <li>↑ Testicular size → <b>LH/FSH</b></li>
+        <li>Pubic hair, acne, voice, muscle → <b>adrenal androgens</b></li>
+      </ul>
+    </div>
+
+    <div class="card c-green">
+      <h3>Growth numbers</h3>
+      <ul>
+        <li>Fetal 30% · Infant 15% · Child 40% · Puberty 15% of final height</li>
+        <li>Short stature: &lt; 2nd centile; assess all &lt; 0.4th</li>
+        <li>MPH = mean parents ± 7 cm (boy +, girl −)</li>
+      </ul>
+    </div>
+    <div class="card c-violet">
+      <h3>Puberty age cut-offs</h3>
+      <ul>
+        <li>Precocious: girls &lt; 8 y, boys &lt; 9 y</li>
+        <li>Delayed: no signs by 14 y girls, 15 y boys (UK chart: boys by 14 y)</li>
+        <li>First sign: girls breast bud · boys testes &gt; 4 mL</li>
+      </ul>
+    </div>
+    <div class="card c-rose">
+      <h3>Two sentences to remember</h3>
+      <p><b>Precocious puberty in girls</b> → usually just early onset of <i>normal</i> puberty.</p>
+      <p><b>Gonadotrophin-dependent precocious puberty in boys</b> → often a <i>pathological</i> cause.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. HORMONES & RECEPTORS ============ -->
+<section class="sheet c-indigo" id="s1">
+  <div class="sheet-head"><div class="sheet-num">1</div><div><h2>Hormone physiology &amp; receptors</h2><p>Classes, transport, secretion patterns, receptor types, second messengers</p></div></div>
+  <div class="grid g3">
+    <div class="card">
+      <h3>Chemical classes</h3>
+      <p><span class="pill">Amine</span> catecholamines, serotonin (5-HT)</p>
+      <p><span class="pill">Peptide</span> GH, insulin, thyroxine*</p>
+      <p><span class="pill">Steroid</span> cortisol, aldosterone, androgens, oestrogen, progesterone</p>
+      <p class="muted" style="font-size:12.5px">*Listed as peptide in the handout, but thyroxine behaves like a steroid (lipid-soluble, intracellular receptor).</p>
+    </div>
+    <div class="card">
+      <h3>How they act</h3>
+      <p><b>Paracrine</b> — on nearby cells</p>
+      <p><b>Autocrine</b> — on the tissue that secretes them</p>
+      <p><b>Endocrine</b> — via the blood to a distant site</p>
+      <p class="muted" style="margin-top:8px">Hypothalamic hormones → <b>pituitary portal system</b>; all others → systemic circulation.</p>
+    </div>
+    <div class="card">
+      <h3>Secretion patterns</h3>
+      <table>
+        <tr><td><b>Continuous</b></td><td>Thyroxine</td></tr>
+        <tr><td><b>Pulsatile</b></td><td>FSH, LH, GH</td></tr>
+        <tr><td><b>Circadian</b></td><td>Cortisol</td></tr>
+        <tr><td><b>Stress</b></td><td>ACTH</td></tr>
+        <tr><td><b>Sleep</b></td><td>GH, prolactin</td></tr>
+      </table>
+    </div>
+
+    <div class="card span2">
+      <h3>Lipid- vs water-soluble hormones</h3>
+      <table>
+        <tr><th></th><th>Lipid-soluble (steroids, thyroid)</th><th>Water-soluble (peptides, proteins)</th></tr>
+        <tr><td><b>Receptor</b></td><td>Inside cell, usually nucleus</td><td>Cell-surface membrane</td></tr>
+        <tr><td><b>Action</b></td><td>Gene transcription → new proteins</td><td>2nd messengers (cAMP…) modify enzymes; <b>insulin</b> uses tyrosine kinase, not cAMP</td></tr>
+        <tr><td><b>Storage</b></td><td>Made as needed (exception: thyroid hormones)</td><td>Stored in vesicles, sometimes as prohormone</td></tr>
+        <tr><td><b>Transport</b></td><td>Bound to carrier proteins (exception: adrenal androgens)</td><td>Dissolved free in plasma</td></tr>
+        <tr><td><b>Half-life</b></td><td>Long (hours–days) ∝ carrier affinity</td><td>Short (minutes) ∝ molecular weight</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Binding proteins</h3>
+      <table>
+        <tr><td><b>Thyroxine</b></td><td>TBG, albumin</td></tr>
+        <tr><td><b>Testosterone / oestrogen</b></td><td>SHBG</td></tr>
+        <tr><td><b>IGF-1</b></td><td>IGF-binding proteins</td></tr>
+        <tr><td><b>Cortisol</b></td><td>Cortisol-binding protein</td></tr>
+      </table>
+      <p style="font-size:13px;margin-top:6px">Only <b>free</b> hormone acts. Binding buffers rapid change and acts as a reservoir.</p>
+      <div class="key" style="font-size:13px">↑SHBG in men → ↓free T → <b>gynaecomastia</b><br>↓SHBG in women → ↑free T → <b>hirsutism</b><br>↑Oestrogen (OCP, pregnancy) → ↑SHBG</div>
+    </div>
+
+    <div class="card">
+      <h3>Control &amp; feedback</h3>
+      <p>Negative feedback via releasing hormones, environment, binding-protein levels and nutrients (e.g. glucose ⇄ insulin).</p>
+      <div class="key"><b>Down-regulation:</b> prolonged high hormone → fewer receptors.<br>
+      <b>GnRH:</b> pulsatile → primes gonadotrophin release; <b>continuous</b> → down-regulation (used therapeutically).<br>
+      Exception: ectopic ACTH → <b>up</b>-regulation.</div>
+      <p class="muted" style="font-size:13px">Metabolised in liver/kidney; thyroid hormone peripherally; catecholamines in plasma.</p>
+    </div>
+    <div class="card span2">
+      <h3>Receptor types</h3>
+      <div class="grid g3" style="gap:10px">
+        <div><h4>GPCR (7-TM)</h4><p style="font-size:13.5px">Hormone → trimeric G-protein dissociates → 2nd messenger.<br><b>Gs</b> ↑cAMP · <b>Gi</b> ↓cAMP (somatostatin) · <b>Gq</b> → PLC/IP₃</p></div>
+        <div><h4>Receptor tyrosine kinase</h4><p style="font-size:13.5px">Binding → <b>dimerisation</b> → phosphorylation → MAPK/Akt/JNK cascade.<br>e.g. <b>insulin</b>, IGF-1, GH*</p></div>
+        <div><h4>Intracellular (nuclear)</h4><p style="font-size:13.5px"><b>Class I</b> steroid — cytoplasm, bound to HSP → homodimer<br><b>Class II</b> thyroid/retinoid — nucleus, heterodimer, displaces co-repressor<br><b>Class III</b> orphan — no ligand known</p></div>
+      </div>
+      <p class="muted" style="font-size:12.5px">*GH and prolactin strictly use a non-receptor (JAK/STAT) tyrosine kinase — see table below.</p>
+    </div>
+
+    <div class="card spanall">
+      <h3>Signalling pathways &amp; mnemonics</h3>
+      <table>
+        <tr><th style="width:16%">Pathway</th><th>Hormones</th><th style="width:22%">Mnemonic</th></tr>
+        <tr><td><b>cAMP</b></td><td>FSH, LH, ACTH, TSH, CRH, hCG, ADH (V₂), MSH, PTH, calcitonin, histamine (H₂), glucagon, GHRH</td><td class="mn">FLAT ChAMPs CHuGG</td></tr>
+        <tr><td><b>cGMP</b></td><td>BNP, ANP, EDRF (NO) — vasodilation &amp; diuresis</td><td class="mn">BAD GraMPa</td></tr>
+        <tr><td><b>IP₃</b></td><td>GnRH, oxytocin, ADH (V₁), TRH, histamine (H₁), angiotensin II, gastrin</td><td class="mn">GOAT HAG</td></tr>
+        <tr><td><b>Intracellular</b></td><td>Progesterone, oestrogen, testosterone, cortisol, aldosterone, T₃/T₄, vitamin D</td><td class="mn">PET CAT on TV</td></tr>
+        <tr><td><b>Receptor TK</b></td><td>IGF-1, FGF, PDGF, EGF, TGF-β, insulin — MAP kinase pathway</td><td class="mn">Get Found In the MAP</td></tr>
+        <tr><td><b>Non-receptor TK</b></td><td>Prolactin, cytokines (IL-2, IL-6, IFN), GH, G-CSF, erythropoietin, thrombopoietin — JAK/STAT</td><td class="mn">PIGGLET</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>IGF-1 vs IGF-2</h3>
+      <div class="vs">
+        <div style="background:var(--indigo-50)"><b>IGF-1</b><br>GH-dependent<br><b>Postnatal</b> growth</div>
+        <div style="background:var(--violet-50)"><b>IGF-2</b><br>GH-dependent peptide<br><b>Fetal</b> growth</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Receptor disorders <span class="tag exam">Exam</span></h3>
+      <ul style="margin-top:20px">
+        <li><b>G-protein defect</b> → McCune–Albright</li>
+        <li><b>Receptor resistance</b> → vit D-resistant rickets (hormone ↑, clinical deficiency)</li>
+        <li><b>Nuclear receptor mutation</b> → pseudohypoparathyroidism</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Resistance &amp; 1° vs 2°</h3>
+      <p style="font-size:13.5px"><b>Resistance:</b> normal or ↑ hormone, absent effect, replacement fails (e.g. type 2 DM).</p>
+      <p style="font-size:13.5px"><b>Primary</b> = the gland itself: adrenal adenoma (Cushing syndrome), Hashimoto's, central DI.</p>
+      <p style="font-size:13.5px"><b>Secondary</b> = driven from outside: pituitary ACTH adenoma (Cushing <i>disease</i>), dehydration → ↑ADH.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. HYPOTHALAMUS & PITUITARY ============ -->
+<section class="sheet c-teal" id="s2">
+  <div class="sheet-head"><div class="sheet-num">2</div><div><h2>Hypothalamus &amp; pituitary</h2><p>Nuclei, appetite, releasing hormones, anterior and posterior pituitary</p></div></div>
+
+  <div class="grid g3">
+    <div class="card span2">
+      <h3>Hypothalamus → pituitary: two systems</h3>
+      <svg viewBox="0 0 640 210" width="100%" role="img" aria-label="Magnocellular and parvocellular systems">
+        <rect x="10" y="10" width="300" height="70" rx="10" fill="#e6f5f5" stroke="#0f8b8d"/>
+        <text x="160" y="35" text-anchor="middle" font-weight="700" font-size="15" fill="#0f8b8d">Magnocellular (PVN + SON)</text>
+        <text x="160" y="58" text-anchor="middle" font-size="13">Large cells make oxytocin &amp; vasopressin</text>
+        <rect x="330" y="10" width="300" height="70" rx="10" fill="#eceefe" stroke="#3b4cca"/>
+        <text x="480" y="35" text-anchor="middle" font-weight="700" font-size="15" fill="#3b4cca">Parvocellular (PVN small cells)</text>
+        <text x="480" y="58" text-anchor="middle" font-size="13">CRH, GnRH, TRH, somatostatin…</text>
+        <path d="M160 80 V128" stroke="#0f8b8d" stroke-width="3" marker-end="url(#a1)"/>
+        <path d="M480 80 V128" stroke="#3b4cca" stroke-width="3" marker-end="url(#a2)"/>
+        <text x="170" y="108" font-size="12" fill="#5b6478">axons (hypophyseal tract)</text>
+        <text x="490" y="108" font-size="12" fill="#5b6478">via portal blood</text>
+        <rect x="10" y="132" width="300" height="66" rx="10" fill="#fff" stroke="#0f8b8d"/>
+        <text x="160" y="158" text-anchor="middle" font-weight="700" font-size="15">Posterior pituitary</text>
+        <text x="160" y="180" text-anchor="middle" font-size="13">stores &amp; releases oxytocin, ADH</text>
+        <rect x="330" y="132" width="300" height="66" rx="10" fill="#fff" stroke="#3b4cca"/>
+        <text x="480" y="158" text-anchor="middle" font-weight="700" font-size="15">Anterior pituitary</text>
+        <text x="480" y="180" text-anchor="middle" font-size="13">ACTH · TSH · LH · FSH · GH · PRL</text>
+        <defs>
+          <marker id="a1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#0f8b8d"/></marker>
+          <marker id="a2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#3b4cca"/></marker>
+        </defs>
+      </svg>
+      <p style="font-size:13.5px">Nuclei: PVN, SON, arcuate (ARN), VMN, medial, posterior, optic chiasm, median eminence, LHA. <b>ARN</b> is rich in prolactin-inhibiting (dopamine) neurons, galanin, GHRH and somatostatin.</p>
+    </div>
+    <div class="card">
+      <h3>Hypothalamus controls</h3>
+      <p><span class="pill">Circadian rhythm</span><span class="pill">Reproduction</span><span class="pill">Temperature</span><span class="pill">Thirst</span><span class="pill">Hunger</span></p>
+      <ul style="font-size:13.5px">
+        <li>Circumventricular organs: <b>osmoreceptive</b> &amp; Na-sensing → thirst, ADH, Na excretion</li>
+        <li>Angiotensin &amp; ANF receptors → fluid balance</li>
+        <li>Interleukins → fever, ACTH</li>
+        <li>Vagal/brainstem input → oxytocin with <b>suckling</b>, vasopressin</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Appetite regulation</h3>
+      <div class="vs">
+        <div style="background:var(--green-50)"><b class="up">↑ Appetite (orexigenic)</b>
+          <ul style="margin:4px 0 0">
+            <li><b>Ghrelin</b> (stomach) — also ↑GH; ↑ with fasting, sleep loss, <b>Prader–Willi</b>. <i>"Ghrelin makes you hunghre"</i>; acts on lateral area</li>
+            <li><b>NPY &amp; AgRP</b> (ARN) via Y1/Y5; AgRP blocks MC3/MC4</li>
+            <li><b>Orexins</b> (hypocretins) from LHA</li>
+            <li>Endocannabinoids</li>
+          </ul></div>
+        <div style="background:var(--rose-50)"><b class="down">↓ Appetite (satiety)</b>
+          <ul style="margin:4px 0 0">
+            <li><b>Leptin</b> (adipocytes) on VMN — <i>"Leptin keeps you thin"</i>. Gene mutation → obesity; obese people are leptin-resistant</li>
+            <li><b>αMSH &amp; CART</b> via MC3/MC4 (αMSH from POMC)</li>
+            <li><b>PYY₃₋₃₆</b> &amp; pancreatic polypeptide after eating (also ↓ghrelin)</li>
+          </ul></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Feedback map</h3>
+      <div class="flow"><span class="st">CRH</span><span class="ar">→</span><span class="st">ACTH</span></div>
+      <div class="flow"><span class="st">GnRH</span><span class="ar">→</span><span class="st">LH, FSH</span></div>
+      <div class="flow"><span class="st">TRH</span><span class="ar">→</span><span class="st">TSH + PRL</span></div>
+      <div class="flow"><span class="st">GHRH</span><span class="ar">→</span><span class="st">GH</span></div>
+      <div class="flow"><span class="st">Somatostatin</span><span class="ar">⊣</span><span class="st">GH, TSH</span></div>
+      <div class="flow"><span class="st">Dopamine</span><span class="ar">⊣</span><span class="st">PRL, TSH</span></div>
+      <p class="muted" style="font-size:12.5px">Basophils: ACTH, LH, FSH, TSH · Acidophils: GH, PRL</p>
+    </div>
+
+    <div class="card spanall">
+      <h3>Hypothalamic hormones — function &amp; clinical notes</h3>
+      <table>
+        <tr><th style="width:12%">Hormone</th><th style="width:28%">Function</th><th>Clinical note</th></tr>
+        <tr><td><b>ADH</b></td><td>↑ Water reabsorption in DCT &amp; collecting duct</td><td>Stimulus ↑ plasma osmolality; in SIADH ADH ↑ despite ↓ osmolality</td></tr>
+        <tr><td><b>CRH</b></td><td>↑ ACTH, MSH, β-endorphin</td><td>↓ with chronic exogenous steroid</td></tr>
+        <tr><td><b>Dopamine</b></td><td>↓ Prolactin, TSH</td><td>Prolactin-inhibiting factor; antipsychotics → galactorrhoea</td></tr>
+        <tr><td><b>GHRH</b></td><td>↑ GH</td><td>Analogue tesamorelin (HIV lipodystrophy)</td></tr>
+        <tr><td><b>GnRH</b></td><td>↑ FSH, LH</td><td>Suppressed by hyperprolactinaemia; <b>tonic</b> analogue (leuprolide) suppresses the axis; <b>pulsatile</b> → puberty, fertility</td></tr>
+        <tr><td><b>MSH</b></td><td>↑ Melanogenesis</td><td>Hyperpigmentation in Cushing disease (shares POMC with ACTH)</td></tr>
+        <tr><td><b>Oxytocin</b></td><td>Labour contractions, milk let-down</td><td>Fear, anxiety, social bonding, mood</td></tr>
+        <tr><td><b>Prolactin</b></td><td>↓ GnRH; lactogenesis</td><td>Prolactinoma → amenorrhoea, osteoporosis, hypogonadism, galactorrhoea; breastfeeding → natural contraception</td></tr>
+        <tr><td><b>Somatostatin</b></td><td>↓ GH, TSH</td><td>= GHIH; analogues treat acromegaly</td></tr>
+        <tr><td><b>TRH</b></td><td>↑ TSH, prolactin</td><td>↑ in hypothyroidism → ↑ prolactin → galactorrhoea</td></tr>
+      </table>
+    </div>
+
+    <div class="card span2">
+      <h3>Anterior pituitary (adenohypophysis)</h3>
+      <p style="font-size:13.5px">From <b>Rathke's pouch</b> (oral ectoderm): pars distalis, tuberalis, intermedia. Linked via the hypophyseal-portal system. <b>Six hormones — all stimulated by the hypothalamus except PRL, which is inhibited by dopamine.</b></p>
+      <table>
+        <tr><td style="width:18%"><b>ACTH</b></td><td>39-aa peptide cleaved from <b>POMC</b> → cortisol. Released by CRH + vasopressin</td></tr>
+        <tr><td><b>TSH</b></td><td>Glycoprotein; shares <b>α subunit</b> with LH &amp; FSH; acts via adenylate cyclase</td></tr>
+        <tr><td><b>LH</b></td><td>♂ Leydig → testosterone · ♀ ovarian steroidogenesis</td></tr>
+        <tr><td><b>FSH</b></td><td>♂ Sertoli → seminiferous tubules, sperm · ♀ granulosa cells → oestrogen from testosterone. <b>Inhibin suppresses FSH (not LH)</b></td></tr>
+        <tr><td><b>GH</b></td><td>191-aa, somatotrophs; pulsatile, <b>nocturnal</b> soon after deep sleep</td></tr>
+        <tr><td><b>Prolactin</b></td><td>199-aa, lactotrophs; homologous to GH &amp; placental lactogen; lactation, stops menses in puerperium</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Growth hormone axis</h3>
+      <p><b class="up">↑ GH:</b> sleep, hypoglycaemia, stress, exercise, puberty, CKD</p>
+      <p><b class="down">↓ GH:</b> glucose, somatostatin, somatomedin (IGF-1), ageing, obesity</p>
+      <div class="flow"><span class="st">GHRH</span><span class="ar">→</span><span class="st">GH</span><span class="ar">→</span><span class="st">Liver IGF-1</span><span class="ar">→</span><span class="st">Bone, muscle</span></div>
+      <p style="font-size:13.5px">GH ↑ insulin resistance (diabetogenic), lipolysis. Excess → <b>gigantism</b> (child) / acromegaly. Rx: octreotide or surgery.</p>
+    </div>
+
+    <div class="card span2">
+      <h3>Posterior pituitary (neurohypophysis)</h3>
+      <p style="font-size:13.5px">Neuronal projections from SON/PVN; pituicytes. <b>Oxytocin &amp; AVP</b> are 9-aa peptides with a disulphide bridge that differ at just <b>two residues</b> (Ile/Phe at 3, Leu/Arg at 8).</p>
+      <div class="vs">
+        <div style="background:var(--teal-50)"><b>Oxytocin</b> (Class I GPCR)
+          <ul style="margin:4px 0 0;font-size:13.5px"><li>Let-down reflex · uterine contraction · weak antidiuretic</li><li>Central: bonding, anti-stress ("tend and befriend"), protects fetal neurons from hypoxia</li></ul></div>
+        <div style="background:var(--indigo-50)"><b>AVP / ADH</b>
+          <ul style="margin:4px 0 0;font-size:13.5px"><li>↑ by ↓ volume, ↑ osmolality, angiotensin II; ↓ by ethanol, caffeine</li><li>V2 → aquaporin-2 · V1a → vasoconstriction, FVIII/vWF · V1b → ACTH</li></ul></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>AVP receptors</h3>
+      <table>
+        <tr><th>Type</th><th>Messenger</th><th>Site</th></tr>
+        <tr><td><b>V1a</b></td><td>IP₃/Ca²⁺</td><td>Liver, kidney, brain, vessels, platelets</td></tr>
+        <tr><td><b>V1b</b></td><td>IP₃/Ca²⁺</td><td>Anterior pituitary, brain</td></tr>
+        <tr><td><b>V2</b></td><td>cAMP</td><td>Kidney tubules</td></tr>
+      </table>
+      <div class="key" style="font-size:13px"><b>DI:</b> ADH ↓ in central DI; normal/↑ in nephrogenic DI (V2 mutation). <b>Desmopressin</b> → central DI &amp; nocturnal enuresis.</div>
+    </div>
+
+    <div class="card spanall">
+      <h3>Prolactin regulation</h3>
+      <div class="grid g3" style="gap:10px">
+        <div><b class="up">↑ Prolactin</b><br>TRH (1°/2° hypothyroidism) · oestrogen / OCP / pregnancy · dopamine antagonists (antipsychotics, metoclopramide) · nipple stimulation, chest-wall injury · <b>renal failure</b> (↓ clearance)</div>
+        <div><b class="down">↓ Prolactin</b><br>Tonic dopamine from the tuberoinfundibular pathway · dopamine agonists (<b>bromocriptine</b>) → treat prolactinoma · PRL inhibits itself by ↑ dopamine</div>
+        <div><b>Effects</b><br>Milk production · inhibits GnRH → ↓ ovulation &amp; spermatogenesis · excess → ↓ libido</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. INVESTIGATIONS ============ -->
+<section class="sheet c-amber" id="s3">
+  <div class="sheet-head"><div class="sheet-num">3</div><div><h2>Investigating hormonal problems</h2><p>Why one random level often misleads, and which test fits which problem</p></div></div>
+  <div class="grid g4">
+    <div class="card spanall">
+      <p style="margin:0">A single random level is hard to read because of <b>pulsatile secretion</b>, <b>stress</b>, <b>circadian rhythm</b> and the level of the substrate the hormone controls, so <b>dynamic testing</b> is often needed.</p>
+    </div>
+    <div class="card"><div class="stat"><span class="big">Basal</span><small>Steady-state hormones</small></div><p>e.g. <b>thyroid function</b>. T4 t½ ≈ 6–7 days, so one random total T4 is a good estimate.</p></div>
+    <div class="card"><div class="stat"><span class="big">Timed</span><small>Read against time of day</small></div><p>e.g. <b>cortisol</b> at 00:00 and 08:00.</p></div>
+    <div class="card"><div class="stat"><span class="big">Stimulated</span><small>Suspected deficiency</small></div><p>e.g. <b>GH stimulation</b> tests (insulin, glucagon, clonidine, arginine — specialist centres).</p></div>
+    <div class="card"><div class="stat"><span class="big">Suppressed</span><small>Suspected excess</small></div><p>Tumours ignore negative feedback, e.g. <b>dexamethasone suppression</b> for Cushing. <span class="tag exam">Exam</span></p></div>
+
+    <div class="card span2">
+      <h3>Growth hormone: measure IGF-1</h3>
+      <div class="flow"><span class="st">GH pulses, mainly at night</span><span class="ar">→</span><span class="st">missed by morning sample</span></div>
+      <div class="flow"><span class="st">GH → IGF-1 (protein-bound, t½ ≈ 20 h)</span><span class="ar">→</span><span class="st">IGF-1 at any time = good index of GH output</span></div>
+    </div>
+    <div class="card span2">
+      <h3>Urine concentrations</h3>
+      <ul>
+        <li>Limited to catecholamines, steroids, hCG and LH</li>
+        <li>Advantage: an <b>integrated</b> sample over time</li>
+        <li><b>24-h urine free cortisol</b> picks up low-level Cushing and smooths out the circadian highs and lows</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. GROWTH ============ -->
+<section class="sheet c-green" id="s4">
+  <div class="sheet-head"><div class="sheet-num">4</div><div><h2>Growth, growth charts &amp; stature</h2><p>Phases, UK-WHO charts, mid-parental height, short &amp; tall stature</p></div></div>
+  <div class="grid g3">
+    <div class="card spanall">
+      <h3>Phases of growth — share of final height</h3>
+      <div class="bar">
+        <div style="width:30%;background:#6a3fb5">Fetal 30%</div>
+        <div style="width:15%;background:#3b4cca">Infant 15%</div>
+        <div style="width:40%;background:#0f8b8d">Childhood 40%</div>
+        <div style="width:15%;background:#c2185b">Puberty 15%</div>
+      </div>
+      <div class="grid g4" style="margin-top:10px;gap:10px;font-size:13.5px">
+        <div><b>Fetal</b> — fastest. Set by mother's size and placental supply (IGF-2, placental lactogen, insulin). <b>Independent of father's height and of GH.</b> Severe IUGR/prematurity without catch-up → permanent short stature; LBW → later obesity risk.</div>
+        <div><b>Infant</b> (to ~18 mo–2 y) — <b>nutrition</b>-driven, plus health and thyroid. Rapid but slowing. Shifts from uterine to genetic centile. Poor weight gain = "faltering growth".</div>
+        <div><b>Childhood</b> — slow, steady, long. <b>GH → IGF-1</b>, thyroxine, vitamin D, steroids. Chronic unhappiness ↓GH → <b>psychosocial short stature</b>.</div>
+        <div><b>Puberty</b> — testosterone/oestradiol lengthen the back and ↑GH, then <b>fuse the epiphyses</b>. Early puberty → reduced final height.</div>
+      </div>
+    </div>
+
+    <div class="card span2">
+      <h3>Height velocity curve</h3>
+      <svg viewBox="0 0 620 230" width="100%" role="img" aria-label="Height velocity by age, girls peak around 12, boys around 14">
+        <line x1="50" y1="200" x2="600" y2="200" stroke="#9aa3b5"/>
+        <line x1="50" y1="15" x2="50" y2="200" stroke="#9aa3b5"/>
+        <text x="20" y="110" font-size="12" fill="#5b6478" transform="rotate(-90 20 110)" text-anchor="middle">cm / year</text>
+        <g font-size="11" fill="#5b6478" text-anchor="middle">
+          <text x="50" y="216">0</text><text x="111" y="216">2</text><text x="172" y="216">4</text><text x="233" y="216">6</text><text x="294" y="216">8</text><text x="355" y="216">10</text><text x="416" y="216">12</text><text x="477" y="216">14</text><text x="538" y="216">16</text><text x="595" y="216">18 y</text>
+        </g>
+        <g font-size="11" fill="#5b6478" text-anchor="end"><text x="45" y="28">24</text><text x="45" y="85">16</text><text x="45" y="143">8</text><text x="45" y="200">0</text></g>
+        <path d="M55 22 C 75 120, 100 140, 140 150 S 300 165, 360 168 C 390 168, 400 140, 416 132 C 430 140, 450 185, 470 196" fill="none" stroke="#c2185b" stroke-width="3"/>
+        <path d="M55 22 C 75 120, 100 140, 140 150 S 300 165, 360 168 C 420 170, 440 165, 455 140 C 465 115, 472 110, 477 112 C 495 140, 520 185, 560 196" fill="none" stroke="#3b4cca" stroke-width="3"/>
+        <text x="372" y="124" font-size="12" fill="#c2185b" font-weight="700">Girls ~12 y</text>
+        <text x="482" y="104" font-size="12" fill="#3b4cca" font-weight="700">Boys ~14 y</text>
+        <text x="140" y="140" font-size="12" fill="#1d2433">~25 cm/y in infancy → 5–7 cm/y in mid-childhood</text>
+      </svg>
+      <p style="font-size:13.5px">Girls' spurt starts at breast development and peaks ~1 year later (avg 12 y). Boys' spurt is ~2 years later, peaking at testicular volume ~15 mL. Men are <b>12.5–14 cm</b> taller: a longer prepubertal phase and a higher peak.</p>
+    </div>
+    <div class="card">
+      <h3>UK-WHO charts (May 2009)</h3>
+      <ul style="font-size:13.5px">
+        <li>Replaced UK90 for 0–4 y. Uses WHO MGRS data from 2 wk to 4 y</li>
+        <li>MGRS = how infants <b>should</b> grow (<b>standard</b>), not how they <b>do</b> grow (reference)</li>
+        <li>Data from healthy, <b>exclusively breastfed</b> term infants in 6 countries</li>
+        <li>For <b>term</b> infants; births at 37–42 wk plotted at one point</li>
+        <li>Separate preterm chart</li>
+        <li><b>No data 0–2 weeks</b> (expected weight dip)</li>
+        <li>50th centile no longer bold</li>
+        <li>UK90 data again from age 4</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Reading the centiles</h3>
+      <svg viewBox="0 0 620 90" width="100%" role="img" aria-label="Centile lines and SD values">
+        <rect x="20" y="30" width="580" height="22" rx="11" fill="#e9f5ea"/>
+        <rect x="20" y="30" width="44" height="22" rx="11" fill="#f6c9d6"/>
+        <rect x="556" y="30" width="44" height="22" rx="11" fill="#f6c9d6"/>
+        <g font-size="12" text-anchor="middle" fill="#1d2433">
+          <text x="42" y="22" font-weight="700">0.4th</text><text x="105" y="22">2nd</text><text x="175" y="22">9th</text><text x="245" y="22">25th</text><text x="310" y="22" font-weight="700">50th</text><text x="375" y="22">75th</text><text x="445" y="22">91st</text><text x="515" y="22">98th</text><text x="578" y="22" font-weight="700">99.6th</text>
+        </g>
+        <g font-size="11" text-anchor="middle" fill="#5b6478">
+          <text x="42" y="70">−2.6 SD</text><text x="105" y="70">−2</text><text x="175" y="70">−1.3</text><text x="245" y="70">−0.66</text><text x="310" y="70">0</text><text x="375" y="70">+0.66</text><text x="445" y="70">+1.3</text><text x="515" y="70">+2</text><text x="578" y="70">+2.6 SD</text>
+        </g>
+        <text x="310" y="86" font-size="11" text-anchor="middle" fill="#5b6478">Lines are ⅔ SD apart · 99 in 100 healthy children lie between 0.4th and 99.6th · half lie between 25th and 75th</text>
+      </svg>
+      <p style="font-size:13.5px">Only <b>4 in 1000</b> healthy children are below the 0.4th, so they should be assessed. Those above the 99.6th for height are almost always healthy. Calculate <b>BMI</b> if the weight and height centiles differ a lot.</p>
+    </div>
+    <div class="card">
+      <h3>Weight loss after birth</h3>
+      <p style="font-size:13.5px">80% regain birth weight by <b>2 weeks</b>. &lt; 5% lose &gt; 10%; only 1 in 50 are still ≥ 10% down at 2 wk.</p>
+      <div class="key" style="font-size:13.5px">% loss = (birth wt − current wt) ÷ birth wt × 100<br>e.g. 3.5 kg → 3.15 kg = <b>10%</b></div>
+      <p style="font-size:13.5px">&gt; 10% loss or slow recovery → assess feeding.</p>
+    </div>
+
+    <div class="card">
+      <h3>When to assess further</h3>
+      <ul style="font-size:13.5px">
+        <li>Weight, height or BMI &lt; <b>0.4th</b></li>
+        <li>Height &gt; <b>3 centile spaces</b> below mid-parental</li>
+        <li>Height drops &gt; <b>2 centile spaces</b> (after excluding measurement error)</li>
+        <li>Smaller drops or discrepancies combined with disease</li>
+        <li>Any other concern</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Mid-parental height</h3>
+      <div class="key"><b>MPH = (father + mother) ÷ 2</b><br><b>+ 7 cm</b> for a boy · <b>− 7 cm</b> for a girl<br>Target range ≈ MPH <b>± 8.5 cm</b> (9th–91st: ±10 cm boys, ±8.5 cm girls)</div>
+      <p style="font-size:13.5px">9 in 10 children are within ±2 centile spaces of the mid-parental centile; only 1% are &gt; 3 spaces below.</p>
+    </div>
+    <div class="card">
+      <h3>BMI &amp; adult height</h3>
+      <p style="font-size:13.5px"><b>BMI centile:</b> &gt; 91st overweight · &gt; 98th very overweight (obese) · &lt; 2nd unusual (undernutrition or small build). Use it when weight &gt; 75th or the centiles differ.</p>
+      <p style="font-size:13.5px"><b>Adult height predictor:</b> plot the latest height centile (age 2–4 y is a good guide); 80% end within <b>± 6 cm</b>.</p>
+      <p style="font-size:13.5px"><b>Velocity:</b> 2 accurate heights ≥ 6 months (ideally 1 y) apart.</p>
+    </div>
+
+    <div class="card spanall">
+      <h3>Short stature (&lt; 2nd centile, −2 SD): causes and chart patterns <span class="tag exam">Exam</span></h3>
+      <table>
+        <tr><th style="width:24%">Cause</th><th>Growth pattern</th></tr>
+        <tr><td><b>a · Familial</b></td><td>Follows a centile within the mid-parental range</td></tr>
+        <tr><td><b>b · Severe IUGR / prematurity</b></td><td>Short from birth; normal MPH</td></tr>
+        <tr><td><b>c · Constitutional delay</b></td><td>Short, worse at the time of delayed puberty; <b>delayed bone age</b>; catches up later</td></tr>
+        <tr><td><b>d · Endocrine</b> — hypothyroid, GH deficiency, steroid excess (iatrogenic/Cushing), IGF-1 deficiency</td><td>Falls off height centiles; <b>weight centile &gt; height centile</b> (short &amp; overweight); markedly delayed bone age</td></tr>
+        <tr><td><b>e · Nutrition / chronic illness</b> — coeliac, Crohn's, CKD<br><b>f · Psychosocial</b> deprivation</td><td>Falls off height centiles; <b>weight centile &lt; height centile</b>; delayed bone age</td></tr>
+        <tr><td><b>g · Syndromes</b> — Turner, Noonan, Down, Russell–Silver, Prader–Willi</td><td>Dysmorphic features</td></tr>
+        <tr><td><b>h · Extreme short stature</b></td><td>Rare</td></tr>
+        <tr><td><b>i · Disproportion</b> — skeletal dysplasia (legs &gt; back short, e.g. achondroplasia, hypochondroplasia); storage disorders/MPS (back &gt; legs)</td><td>Disproportionate body segments</td></tr>
+      </table>
+      <p class="muted" style="font-size:13px">Other chronic illness: congenital heart disease, cystic fibrosis, renal failure, intracranial tumours. Also spondyloepiphyseal dysplasia.</p>
+    </div>
+
+    <div class="card span2">
+      <h3>Investigations for short stature</h3>
+      <table>
+        <tr><th>Test</th><th>Looks for</th></tr>
+        <tr><td>X-ray left hand &amp; wrist</td><td>Bone age — some delay in CDGP; marked in hypothyroid/GHD</td></tr>
+        <tr><td>FBC · CRP/ESR</td><td>Anaemia (coeliac, Crohn's) · Crohn's</td></tr>
+        <tr><td>U&amp;E/creatinine · Ca, PO₄, ALP</td><td>CKD · renal &amp; bone disease</td></tr>
+        <tr><td>TSH</td><td>Primary hypothyroidism</td></tr>
+        <tr><td>Karyotype</td><td>Turner 45,XO (in every short girl)</td></tr>
+        <tr><td>Anti-TTG / EMA (IgA)</td><td>Coeliac disease</td></tr>
+        <tr><td>IGF-1 · GH provocation</td><td>GH axis disorder · GH deficiency</td></tr>
+        <tr><td>09:00 cortisol, dex suppression</td><td>Cushing</td></tr>
+        <tr><td>MRI (if neuro signs) · skeletal survey</td><td>Craniopharyngioma · skeletal dysplasia</td></tr>
+      </table>
+      <p style="font-size:13px" class="muted">Usually the cause is clear from the growth chart, MPH, history and examination, with no tests needed.</p>
+    </div>
+    <div class="card">
+      <h3>Bone age (left wrist X-ray)</h3>
+      <div class="vs" style="font-size:13px">
+        <div style="background:var(--indigo-50)"><b>Delayed</b><br>↑ Cortisol · emotional deprivation · ↓ sex steroids (delayed puberty) · poor nutrition · GHD · chronic disease · Turner · CDGP</div>
+        <div style="background:var(--rose-50)"><b>Advanced</b><br>↑ Androgens/oestrogens (precocious puberty) · hyperthyroidism · Sotos (cerebral gigantism) · Weaver</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>GH therapy — NICE indications</h3>
+      <ul>
+        <li>GH deficiency</li><li>Turner syndrome</li><li>SHOX deficiency</li><li>Prader–Willi</li><li>Chronic renal insufficiency</li><li>SGA with no catch-up by 4 y</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>GH side-effects (rare)</h3>
+      <p style="font-size:13.5px">Lipoatrophy/hypertrophy at site · transient headache · <b>oedema in Turner</b> · hypothyroidism · scoliosis (earlier) · arthralgia · <b>SUFE</b> · insulin resistance (worse control in diabetics)</p>
+    </div>
+    <div class="card">
+      <h3>Tall stature</h3>
+      <ul style="font-size:13.5px">
+        <li><b>Familial</b> — most common</li>
+        <li><b>Obesity</b> — puberty advanced, so final centile is lower</li>
+        <li><b>Secondary:</b> hyperthyroidism · precocious puberty · CAH · true gigantism (GH excess)</li>
+        <li><b>Syndromes:</b> Marfan, homocystinuria, Klinefelter 47,XXY (long legs) · Sotos (large head, learning difficulty)</li>
+        <li><b>Tall at birth:</b> maternal diabetes, hyperinsulinism, Beckwith</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PUBERTY ============ -->
+<section class="sheet c-violet" id="s5">
+  <div class="sheet-head"><div class="sheet-num">5</div><div><h2>Puberty &amp; its disorders</h2><p>Hormone decoder, normal sequence, precocious and delayed puberty, gynaecomastia</p></div></div>
+  <div class="grid g3">
+    <div class="card spanall">
+      <h3>Axis</h3>
+      <div class="flow"><span class="st">Hypothalamus · GnRH (pulsatile)</span><span class="ar">→</span><span class="st">Pituitary · LH + FSH</span><span class="ar">→</span><span class="st">Gonads · testosterone ♂ / oestradiol ♀</span></div>
+    </div>
+
+    <div class="card span2" style="border:2px solid var(--violet)">
+      <h3>Exam decoder: sign → hormone <span class="tag exam">Key</span></h3>
+      <table style="margin-top:14px">
+        <tr><td style="width:55%">Breast enlargement · red→pink vaginal mucosa · prominent labia minora</td><td><b>Oestrogen</b></td></tr>
+        <tr><td>Increase in penile size</td><td><b>Oestrogen</b> (per handout)*</td></tr>
+        <tr><td>Increase in testicular size</td><td><b>LH, FSH</b> (gonadotrophins)</td></tr>
+        <tr><td>Pubic hair, virilisation — facial hair, acne, deep voice, ↑ muscle</td><td><b>Adrenal androgens</b></td></tr>
+      </table>
+      <div class="warn">*The handout and the Illustrated text say "oestrogen" here. Physiologically, penile growth is driven by <b>testosterone</b> from the testes, so check this line against your textbook.</div>
+    </div>
+    <div class="card">
+      <h3>Adrenal androgens</h3>
+      <p style="font-size:13.5px">Weak steroid androgens: <b>DHEA, DHEAS</b>, androstenedione (A4), androstenediol (A5), 11β-OH-androstenedione. They are a precursor pool, converted peripherally to <b>testosterone</b> and <b>oestradiol</b>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Order of changes</h3>
+      <h4 style="color:var(--rose)">Girls</h4>
+      <div class="flow"><span class="st">Breast bud</span><span class="ar">→</span><span class="st">Pubic hair</span><span class="ar">→</span><span class="st">Axillary hair</span><span class="ar">→</span><span class="st">Menarche</span></div>
+      <h4 style="color:var(--indigo)">Boys</h4>
+      <div class="flow"><span class="st">Testes ↑ (scrotal reddening)</span><span class="ar">→</span><span class="st">Pubic hair</span><span class="ar">→</span><span class="st">Penis ↑</span><span class="ar">→</span><span class="st">Axillary hair</span></div>
+      <p class="muted" style="font-size:12.5px">Tanner I–V: genitals (boys), breasts (girls), pubic hair (both). Testes measured with a Prader orchidometer.</p>
+    </div>
+    <div class="card">
+      <h3>Timing — girls</h3>
+      <ul style="font-size:13.5px">
+        <li><b>Breast bud</b> first, 8.5–12.5 y</li>
+        <li>Pubic hair &amp; height spurt follow almost at once</li>
+        <li>Peak spurt ~12 y</li>
+        <li><b>Menarche</b> ~2.5 y after onset (12¼–12½ y), with only ~<b>5 cm</b> left to grow</li>
+        <li>Onset age has fallen over 20 y; menarche age is stable</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Timing — boys</h3>
+      <ul style="font-size:13.5px">
+        <li><b>Testes &gt; 4 mL</b> = first sign</li>
+        <li>Pubic hair 10–14 y</li>
+        <li>Spurt when testes reach 12–15 mL, ~<b>18 months</b> after the first sign (peak ~14 y)</li>
+        <li>Bigger spurt, which gives taller final height</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Pubertal assessment (UK chart, boys)</h3>
+      <table>
+        <tr><th>Pre-puberty (Tanner 1)</th><th>In puberty (Tanner 2–3)</th><th>Completing (Tanner 4–5)</th></tr>
+        <tr><td><b>Both:</b> high voice, no pubertal signs</td><td><b>Any:</b> slight voice deepening, early pubic/axillary hair, testes or penis enlarging</td><td><b>Any:</b> voice fully broken, moustache/facial hair, adult penis with pubic &amp; axillary hair</td></tr>
+      </table>
+      <div class="flow" style="margin-top:8px">
+        <span class="st" style="background:#fdecf3">&lt; 9 y signs → precocious</span>
+        <span class="st">9–14 y: pre or in puberty</span>
+        <span class="st" style="background:#fdecf3">No signs by 14 y → delayed</span>
+        <span class="st">14–17 y: in or completing</span>
+        <span class="st" style="background:#fdecf3">Not completing after 17 y → delayed</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Premature sexual development</h3>
+      <p>Signs before <b>8 y girls</b> / <b>9 y boys</b> (UK). Patterns:</p>
+      <ul>
+        <li>Precocious puberty</li>
+        <li>Premature <b>thelarche</b> (breast)</li>
+        <li>Premature <b>pubarche / adrenarche</b> (pubic hair)</li>
+        <li>Isolated premature <b>menarche</b></li>
+      </ul>
+    </div>
+
+    <div class="card spanall">
+      <h3>Causes of precocious puberty <span class="tag exam">Exam</span></h3>
+      <div class="vs">
+        <div style="background:var(--violet-50)">
+          <b>Gonadotrophin-DEPENDENT</b> (central) — ↑LH &gt; ↑FSH · signs <b>consonant</b> (normal order)
+          <ul style="margin:6px 0 0;font-size:13.5px">
+            <li>Idiopathic / familial</li>
+            <li>CNS: hydrocephalus; post-irradiation, infection, surgery, brain injury; tumours (craniopharyngioma, neurofibromatosis)</li>
+            <li>Hypothyroidism</li>
+          </ul>
+          <p style="font-size:13px;margin-top:6px">Gonads enlarge (ovaries, both testes).</p>
+        </div>
+        <div style="background:var(--rose-50)">
+          <b>Gonadotrophin-INDEPENDENT</b> (peripheral) — ↓FSH, ↓LH · rare · signs often <b>not consonant</b>
+          <ul style="margin:6px 0 0;font-size:13.5px">
+            <li>Adrenal: tumours, <b>CAH</b></li>
+            <li>Ovarian tumour (granulosa cell)</li>
+            <li>Testicular tumour (Leydig cell)</li>
+            <li>Exogenous sex steroids</li>
+          </ul>
+          <p style="font-size:13px;margin-top:6px">Testes small/unilateral — a clue in boys.</p>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:10px">
+        <div class="warn" style="margin:0"><b>Girls:</b> precocious puberty is usually early onset of <b>normal</b> puberty.</div>
+        <div class="warn" style="margin:0"><b>Boys:</b> gonadotrophin-dependent precocious puberty often has a <b>pathological</b> cause.</div>
+      </div>
+    </div>
+
+    <div class="card span2">
+      <h3>Delayed puberty <span class="tag exam">Very common in all parts</span></h3>
+      <p style="margin-top:22px">No pubertal development by <b>14 y (girls)</b> / <b>15 y (boys)</b>.</p>
+      <div class="vs">
+        <div style="background:var(--indigo-50)"><b>Boys — common</b><br>Usually <b>constitutional delay of growth &amp; puberty</b> (testes relatively insensitive to gonadotrophins), often with a family history. It is a normal variant: bone age moderately delayed, long legs vs back, target height reached later. Can also follow dieting or heavy training. Causes teasing and low self-esteem.</div>
+        <div style="background:var(--rose-50)"><b>Girls — uncommon</b><br>Find the organic cause: <b>karyotype (Turner)</b>, thyroid and sex hormones; consider an eating disorder or pituitary disease.</div>
+      </div>
+      <h4>Management</h4>
+      <ul style="font-size:13.5px">
+        <li>Reassurance; usually no treatment needed</li>
+        <li>Young boys: <b>oral oxandrolone</b> — catch-up growth, no sexual characteristics</li>
+        <li>Older boys: <b>low-dose IM testosterone</b> — growth + secondary sexual characteristics</li>
+        <li>Girls: <b>oestradiol</b> for several months</li>
+        <li>Aims: treat the cause, support psychological adaptation, induce puberty if needed</li>
+      </ul>
+      <p style="font-size:13.5px">Assessment in boys: pubertal staging (especially <b>testicular volume</b>) and screening for systemic disease.</p>
+    </div>
+    <div class="card">
+      <h3>Causes of delayed puberty</h3>
+      <p style="font-size:13.5px"><b>1 · Constitutional / familial</b> — by far the most common</p>
+      <p style="font-size:13.5px"><b>2 · Low gonadotrophins</b> (hypogonadotropic hypogonadism)<br>Systemic: CF, severe asthma, Crohn's, organ failure, anorexia, starvation, excess training · Hypothalamo-pituitary: pituitary dysfunction, isolated GnRH/GH deficiency, tumours (craniopharyngioma), <b>Kallmann</b> (LHRH deficiency + anosmia) · acquired hypothyroidism</p>
+      <p style="font-size:13.5px"><b>3 · High gonadotrophins</b> (hypergonadotropic hypogonadism)<br><b>Klinefelter 47,XXY</b> · <b>Turner 45,XO</b> · steroid enzyme defects · gonadal damage (surgery, chemo, radiotherapy, trauma, torsion, autoimmune)</p>
+    </div>
+
+    <div class="card span2">
+      <h3>Case: constitutional delay (Case history 12.5)</h3>
+      <p style="font-size:13.5px">A 15-year-old boy, well but short and teased at school. His mother had menarche at 13; his father was still growing at 16. <b>Pubic hair stage 1, testes 4 mL</b>, bone age delayed 18 months. His mood was affected, so he had testosterone for 8 months, which improved growth and confidence. He then progressed on his own to <b>179 cm</b>.</p>
+      <div class="hook"><b>Pattern to spot:</b> family history of late puberty + delayed bone age + otherwise well → CDGP.</div>
+    </div>
+    <div class="card">
+      <h3>Gynaecomastia</h3>
+      <p style="font-size:13.5px">Physiological in <b>75% of boys</b> in early puberty; most regress within <b>2 years</b>. Management: reassurance, support, weight loss if obese.</p>
+      <p style="font-size:13.5px"><b>Causes:</b> normal puberty (common) · obesity (common) · <b>Klinefelter</b> · partial androgen insensitivity</p>
+    </div>
+
+    <div class="card spanall" style="background:var(--violet-50)">
+      <h3>Further reading named in the handout</h3>
+      <p style="font-size:13.5px">Illustrated: measurements, bone age &amp; Tanner staging pp.196–197 · premature thelarche, pubarche, menarche and case studies pp.208–209 · details of each short/tall stature cause, abnormal head size and shape · FOP &amp; TAS clinical case questions.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>Study summary of “How to study Endocrine, Growth, D.M for MRCPCH Part 1 FOP/TAS — Lecture 1 of 2” (Dr. Ahmed Yousef, 2021) and the textbook pages it reproduces. Personal revision aid; check doses and cut-offs against current guidelines.</footer>
+
+<script>
+const btns=document.querySelectorAll('#nav button[data-s]');
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.sheet').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
