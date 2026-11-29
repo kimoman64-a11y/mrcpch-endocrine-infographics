@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endocrine, Growth & Puberty — Visual & Interactive (Ver.3)</title>
+<style>
+:root{
+  --bg:#0d1322; --bg2:#121a2e; --card:#172038; --card2:#1d2844; --line:#2a3658;
+  --ink:#e9edf7; --muted:#9aa6c2;
+  --cyan:#4dd0e1; --violet:#b39dff; --pink:#ff7eb6; --amber:#ffc15e; --green:#6fe3a1; --red:#ff6b6b; --blue:#7aa7ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--cyan)}
+button{font:inherit;cursor:pointer}
+/* nav */
+.topnav{position:sticky;top:0;z-index:50;background:rgba(13,19,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav .in{max-width:1150px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:9px 16px}
+.brand{font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.brand span{color:var(--cyan)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{color:var(--muted);text-decoration:none;font-size:13.5px;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.links a:hover,.links a.on{background:var(--card2);color:var(--ink)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:70px 16px 60px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#1f2c55 0%,var(--bg) 70%)}
+.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.1;margin:0 0 12px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:13.5px;text-decoration:none}
+.chip:hover{border-color:var(--cyan)}
+.pulse{position:absolute;border-radius:50%;border:2px solid var(--cyan);opacity:0;animation:ring 6s linear infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.2);opacity:.5}100%{transform:scale(2.4);opacity:0}}
+/* sections */
+section.blk{max-width:1150px;margin:0 auto;padding:56px 16px 10px}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--sec,var(--cyan))}
+section.blk h2{font-size:clamp(22px,3.4vw,32px);margin:4px 0 6px;line-height:1.15}
+.lead{color:var(--muted);margin:0 0 20px;max-width:760px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.row{grid-template-columns:1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.btn{background:var(--card2);border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:13.5px;transition:.2s}
+.btn:hover{border-color:var(--sec,var(--cyan))}
+.btn.on{background:var(--sec,var(--cyan));border-color:transparent;color:#0d1322;font-weight:700}
+.cap{background:var(--bg2);border-left:4px solid var(--sec,var(--cyan));border-radius:10px;padding:12px 14px;min-height:64px}
+.cap b{color:var(--sec,var(--cyan))}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+/* cell animation */
+#cell svg{width:100%;height:auto;display:block}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 34px;color:var(--muted);transition:.3s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.steps li.on{color:var(--ink)}
+.steps li.on::before{background:var(--sec);color:#0d1322}
+.mn{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.mn div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.mn b{display:block;color:var(--amber);font-size:14.5px}
+/* axis simulator */
+.axis{display:grid;grid-template-columns:1fr 60px;gap:0 6px;max-width:440px;margin:0 auto}
+.anode{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:.4s}
+.anode small{display:block;color:var(--muted);font-size:12px}
+.anode .nm{font-weight:700}
+.lvl{font-weight:800;font-size:20px;min-width:52px;text-align:center;border-radius:10px;padding:2px 8px;transition:.4s}
+.lvl.up{background:rgba(111,227,161,.18);color:var(--green)}
+.lvl.down{background:rgba(255,107,107,.18);color:var(--red)}
+.lvl.n{background:rgba(154,166,194,.15);color:var(--muted)}
+.conn{position:relative;height:56px;display:flex;justify-content:center}
+.conn::before{content:"";width:3px;background:var(--line);height:100%}
+.conn .dot{position:absolute;top:0;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--sec);box-shadow:0 0 10px var(--sec);animation:fall var(--sp,1.6s) linear infinite;opacity:0}
+@keyframes fall{0%{top:-4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 6px);opacity:0}}
+.fb{grid-column:2;grid-row:1/6;position:relative;border:3px dashed rgba(255,107,107,.45);border-left:0;border-radius:0 16px 16px 0;margin:22px 0 22px -6px}
+.fb span{position:absolute;right:-12px;top:50%;transform:translateY(-50%);background:var(--red);color:#0d1322;font-weight:800;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:16px}
+.fb .fdot{position:absolute;right:-7px;width:10px;height:10px;border-radius:50%;background:var(--red);animation:rise var(--fsp,2.4s) linear infinite;opacity:0}
+@keyframes rise{0%{top:100%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:0;opacity:0}}
+.drug{display:none;text-align:center;font-size:12.5px;color:var(--amber);margin:-4px 0 6px}
+/* growth chart */
+#gchart{width:100%;height:auto;display:block;background:var(--bg2);border-radius:14px}
+#gchart .cl{fill:none;stroke:#3a4870;stroke-width:1.2}
+#gchart .cl.mid{stroke:#56679a;stroke-width:1.6}
+#gchart .lab{fill:var(--muted);font-size:10px}
+#gchart .ax{fill:var(--muted);font-size:11px}
+#gpath{fill:none;stroke:var(--sec);stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(111,227,161,.6))}
+.gdot{fill:var(--sec)}
+.bax{fill:none;stroke:var(--amber);stroke-width:2.5}
+/* puberty */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}}
+.agebox{display:flex;align-items:center;gap:14px;margin:0 0 14px;flex-wrap:wrap}
+.agebox output{font-size:34px;font-weight:800;color:var(--sec);min-width:120px}
+input[type=range]{flex:1;min-width:220px;accent-color:var(--pink);height:28px}
+.sexcol h3{margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.fig{display:flex;align-items:flex-end;justify-content:center;height:120px;margin-bottom:8px}
+.ms{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.ms .t{color:var(--muted);transition:.3s}
+.ms.now .t{color:var(--amber);font-weight:700}
+.ms.done .t{color:var(--green)}
+.track{position:relative;height:12px;background:var(--bg2);border-radius:6px}
+.track .rg{position:absolute;top:0;bottom:0;border-radius:6px;background:rgba(154,166,194,.3);transition:.3s}
+.ms.now .rg{background:rgba(255,193,94,.75)}
+.ms.done .rg{background:rgba(111,227,161,.6)}
+.track .mk{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;border-radius:2px;transition:left .15s}
+.alert{border-radius:10px;padding:8px 12px;margin-top:10px;font-size:13.5px;display:none}
+.alert.show{display:block}
+.alert.red{background:rgba(255,107,107,.15);border:1px solid var(--red)}
+.alert.ok{background:rgba(111,227,161,.12);border:1px solid var(--green)}
+/* flowchart stepper */
+.trail{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:12.5px}
+.trail span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.qcard{background:var(--bg2);border:2px solid var(--sec);border-radius:16px;padding:16px;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.qcard h4{margin:0 0 12px;font-size:17px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;transition:.2s}
+.opt:hover{border-color:var(--sec);transform:translateX(4px)}
+.res h4{color:var(--sec);font-size:20px}
+/* explorer */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tools input{flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.flip{perspective:900px;height:170px}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip:hover .inner,.flip.f .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px;border:1px solid var(--line);display:flex;flex-direction:column}
+.front{background:linear-gradient(160deg,var(--card2),var(--card))}
+.front .cat{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.front h4{margin:8px 0 0;font-size:16.5px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+.front .ex{margin-top:auto;align-self:flex-start;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px}
+.back{background:var(--card2);transform:rotateY(180deg);font-size:13px;color:var(--muted)}
+.back .open{margin-top:auto;background:var(--cyan);color:#0d1322;border:0;border-radius:999px;padding:7px 12px;font-weight:700}
+.c-growth{color:var(--green)}.c-puberty{color:var(--pink)}.c-pituitary{color:var(--cyan)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,8,16,.75);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:30px 12px;overflow-y:auto}
+.modal.show{display:flex}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:1000px;width:100%;padding:20px;position:relative;animation:pop .3s ease}
+.mbox h3{margin:0 40px 14px 0;font-size:22px}
+.close{position:absolute;top:12px;right:12px;background:var(--card2);border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:18px}
+.sch{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:860px){.sch{grid-template-columns:1fr}}
+.st{position:relative;background:var(--bg2);border-radius:14px;padding:12px;border-top:4px solid var(--c);font-size:13.5px;opacity:0;transform:translateY(14px);animation:stin .45s ease forwards}
+.st h5{margin:0 0 6px;color:var(--c);text-transform:uppercase;letter-spacing:.7px;font-size:11.5px}
+.st ul{margin:0;padding-left:17px}.st li{margin:2px 0}
+.st b{color:#fff}
+@keyframes stin{to{opacity:1;transform:none}}
+.st:not(:last-child)::after{content:"➜";position:absolute;right:-19px;top:45%;color:var(--muted);font-size:16px}
+@media(max-width:860px){.st:not(:last-child)::after{content:"⬇";right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%)}}
+.mpearl{margin-top:14px;background:rgba(255,193,94,.1);border-left:4px solid var(--amber);border-radius:10px;padding:9px 12px;font-size:13.5px;opacity:0;animation:stin .45s ease forwards;animation-delay:.9s}
+/* flashcards */
+.fc{perspective:1000px;height:230px;max-width:560px;margin:0 auto;cursor:pointer}
+.fc .inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f .inner{transform:rotateY(180deg)}
+.fc .face{display:grid;place-items:center;text-align:center;font-size:17px;padding:22px}
+.fc .front{background:linear-gradient(150deg,#26346a,#1b2547)}
+.fc .back{background:linear-gradient(150deg,#1d4a45,#173a37);color:var(--ink);font-size:15.5px}
+.fcnav{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px}
+.fcnav span{color:var(--muted);min-width:70px;text-align:center}
+/* quiz */
+.qz{display:grid;gap:14px}
+.qq{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.qq p{margin:0 0 10px;font-weight:600}
+.qq .opt.right{border-color:var(--green);background:rgba(111,227,161,.15)}
+.qq .opt.wrong{border-color:var(--red);background:rgba(255,107,107,.15)}
+.qq .why{display:none;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.qq.done .why{display:block}
+.score{font-size:18px;font-weight:800;color:var(--sec)}
+footer{max-width:1150px;margin:40px auto 0;padding:24px 16px 50px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="topnav"><div class="in">
+  <div class="brand">Endo<span>·</span>Visual</div>
+  <div class="links" id="links">
+    <a href="#signal">Signalling</a><a href="#axis">Axis simulator</a><a href="#growth">Growth chart</a><a href="#puberty">Puberty slider</a><a href="#flow">Diagnose it</a><a href="#explore">Diseases</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="pulse" style="width:420px;height:420px;left:calc(50% - 210px);top:-60px"></div>
+  <div class="pulse" style="width:420px;height:420px;left:calc(50% - 210px);top:-60px;animation-delay:2s;border-color:var(--violet)"></div>
+  <div class="pulse" style="width:420px;height:420px;left:calc(50% - 210px);top:-60px;animation-delay:4s;border-color:var(--pink)"></div>
+  <div style="position:relative">
+    <div class="eyebrow">MRCPCH Part 1 · FOP / TAS · Lecture 1</div>
+    <h1>Endocrine, Growth &amp; Puberty<br><em>see it move</em></h1>
+    <p>Animated and interactive version of the endocrine lecture: watch hormones signal, break an axis, draw growth curves, slide through puberty, then test yourself.</p>
+    <div class="chips">
+      <a class="chip" href="#axis">🧪 Axis simulator</a><a class="chip" href="#growth">📈 Growth patterns</a><a class="chip" href="#puberty">⏳ Puberty slider</a><a class="chip" href="#flow">🧭 Diagnose it</a><a class="chip" href="#cards">🃏 Flashcards</a>
+    </div>
+  </div>
+</header>
+
+<!-- 1. SIGNALLING -->
+<section class="blk reveal" id="signal" style="--sec:var(--cyan)">
+  <div class="eyebrow">1 · How hormones talk</div>
+  <h2>Surface receptor or nucleus?</h2>
+  <p class="lead">Water-soluble peptides can't cross the membrane, so they act through second messengers in <b>minutes</b>. Lipid-soluble steroids and thyroxine go straight to the nucleus and change genes over <b>hours</b>.</p>
+  <div class="row">
+    <div class="panel" id="cell">
+      <div class="btns"><button class="btn on" data-h="pep">Peptide (e.g. ACTH, insulin)</button><button class="btn" data-h="ster">Steroid / thyroxine</button><button class="btn" data-h="replay">↻ Replay</button></div>
+      <svg viewBox="0 0 600 330" aria-label="Animated cell showing hormone signalling">
+        <defs>
+          <radialGradient id="cg" cx="55%" cy="50%" r="60%"><stop offset="0" stop-color="#1f2b4d"/><stop offset="1" stop-color="#16203a"/></radialGradient>
+          <radialGradient id="ng" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#3a2f66"/><stop offset="1" stop-color="#241d45"/></radialGradient>
+        </defs>
+        <ellipse cx="340" cy="170" rx="240" ry="145" fill="url(#cg)" stroke="#4dd0e1" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <text x="345" y="40" fill="#9aa6c2" font-size="12" text-anchor="middle">cell membrane (lipid)</text>
+        <circle cx="430" cy="180" r="62" fill="url(#ng)" stroke="#b39dff" stroke-width="2"/>
+        <text x="430" y="135" fill="#b39dff" font-size="12" text-anchor="middle">nucleus</text>
+        <path id="dna" d="M390 185 q10 -14 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#b39dff" stroke-width="3" opacity=".5"/>
+        <!-- surface receptor -->
+        <g id="srec"><rect x="94" y="150" width="16" height="44" rx="5" fill="#4dd0e1"/><path d="M90 150 h24 l-6 -10 h-12z" fill="#4dd0e1"/></g>
+        <text x="60" y="215" fill="#4dd0e1" font-size="11">surface receptor</text>
+        <!-- second messengers -->
+        <g id="msgs" opacity="0"><circle class="m" r="7" fill="#ffc15e"/><circle class="m" r="7" fill="#ffc15e"/><circle class="m" r="7" fill="#ffc15e"/></g>
+        <g id="enz" opacity=".25"><rect x="215" y="150" width="96" height="40" rx="10" fill="#2a3658" stroke="#ffc15e" stroke-width="2"/><text x="263" y="175" fill="#ffc15e" font-size="13" text-anchor="middle">enzymes</text></g>
+        <text id="msgl" x="160" y="120" fill="#ffc15e" font-size="12" opacity="0">cAMP · IP₃ · Ca²⁺</text>
+        <!-- cytoplasmic receptor -->
+        <g id="crec" opacity=".25"><circle cx="0" cy="0" r="13" fill="none" stroke="#ff7eb6" stroke-width="3" transform="translate(250,255)"/></g>
+        <text x="215" y="290" fill="#ff7eb6" font-size="11" id="crecl" opacity=".4">cytoplasmic receptor</text>
+        <!-- protein output -->
+        <g id="prot" opacity="0"><path d="M500 260 q12 -18 24 0 t24 0" fill="none" stroke="#6fe3a1" stroke-width="4"/><text x="525" y="290" fill="#6fe3a1" font-size="12" text-anchor="middle">new protein</text></g>
+        <!-- hormone -->
+        <circle id="hor" r="12" fill="#4dd0e1" stroke="#fff" stroke-width="2" style="transform:translate(20px,60px)"/>
+      </svg>
+    </div>
+    <div>
+      <div class="panel">
+        <ol class="steps" id="steps"></ol>
+        <div class="cap" id="cellcap" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mn">
+    <div><b>FLAT ChAMPs CHuGG</b>cAMP: FSH, LH, ACTH, TSH, CRH, hCG, ADH-V₂, MSH, PTH, calcitonin, H₂, glucagon, GHRH</div>
+    <div><b>GOAT HAG</b>IP₃: GnRH, oxytocin, ADH-V₁, TRH, H₁, angiotensin II, gastrin</div>
+    <div><b>BAD GraMPa</b>cGMP: BNP, ANP, NO (EDRF)</div>
+    <div><b>PET CAT on TV</b>Intracellular: progesterone, oestrogen, testosterone, cortisol, aldosterone, T₃/T₄, vit D</div>
+    <div><b>Get Found In the MAP</b>Receptor TK: IGF-1, FGF, PDGF, EGF, TGF-β, insulin</div>
+    <div><b>PIGGLET</b>JAK/STAT: prolactin, cytokines, GH, G-CSF, EPO, TPO</div>
+  </div>
+</section>
+
+<!-- 2. AXIS SIMULATOR -->
+<section class="blk reveal" id="axis" style="--sec:var(--violet)">
+  <div class="eyebrow">2 · Axis simulator</div>
+  <h2>Break the axis, read the pattern</h2>
+  <p class="lead">Pick an axis, then a problem. The pulses show how much hormone flows down, and the red loop shows negative feedback. <b>Where the levels go up or down tells you where the lesion is.</b></p>
+  <div class="row">
+    <div class="panel">
+      <div class="btns" id="axbtns"></div>
+      <div class="btns" id="scbtns"></div>
+      <div class="axis" id="axgrid">
+        <div class="anode" id="n0"><div><small>Hypothalamus</small><span class="nm"></span></div><div class="lvl n">N</div></div>
+        <div class="fb" id="fb"><span>−</span></div>
+        <div class="conn" id="c0"></div>
+        <div class="anode" id="n1"><div><small>Anterior pituitary</small><span class="nm"></span></div><div class="lvl n">N</div></div>
+        <div class="conn" id="c1"></div>
+        <div class="anode" id="n2"><div><small>Target gland</small><span class="nm"></span></div><div class="lvl n">N</div></div>
+      </div>
+      <div class="drug" id="drug">💊 hormone given from outside</div>
+    </div>
+    <div class="panel">
+      <div class="cap" id="axcap"></div>
+      <div style="margin-top:12px;font-size:13.5px;color:var(--muted)">
+        <b style="color:var(--ink)">Rule of thumb</b><br>
+        Gland hormone ↓ + trophic hormone <b style="color:var(--green)">↑</b> → <b style="color:var(--ink)">primary</b> (gland) problem<br>
+        Gland hormone ↓ + trophic hormone <b style="color:var(--red)">↓</b> → <b style="color:var(--ink)">secondary/tertiary</b> (pituitary/hypothalamus)<br>
+        Gland hormone ↑ + trophic hormone ↓ → gland autonomous <i>or</i> given from outside<br>
+        Gland hormone ↑ + trophic hormone ↑ → pituitary/central drive
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. GROWTH CHART -->
+<section class="blk reveal" id="growth" style="--sec:var(--green)">
+  <div class="eyebrow">3 · Growth patterns</div>
+  <h2>Watch the curve tell the diagnosis</h2>
+  <p class="lead">Tap a pattern and the child's height is drawn year by year over boys' centile lines (schematic). The amber <b>✕</b> marks bone age.</p>
+  <div class="btns" id="gbtns"></div>
+  <div class="row">
+    <div class="panel"><svg id="gchart" viewBox="0 0 640 418" aria-label="Animated growth chart"></svg></div>
+    <div class="panel"><div class="cap" id="gcap"></div></div>
+  </div>
+</section>
+
+<!-- 4. PUBERTY SLIDER -->
+<section class="blk reveal" id="puberty" style="--sec:var(--pink)">
+  <div class="eyebrow">4 · Puberty slider</div>
+  <h2>Drag the age, watch puberty unfold</h2>
+  <p class="lead">Bars show typical age ranges (approximate). <span style="color:var(--amber)">Amber</span> = may be happening now · <span style="color:var(--green)">green</span> = usually done by this age.</p>
+  <div class="panel">
+    <div class="agebox"><output id="ageo">10 y</output><input type="range" id="age" min="6" max="18" step="0.5" value="10" aria-label="Age in years"></div>
+    <div class="pgrid">
+      <div class="sexcol"><h3 style="color:var(--pink)">Girls</h3><div class="fig" id="figg"></div><div id="msg"></div><div class="alert" id="alg"></div></div>
+      <div class="sexcol"><h3 style="color:var(--blue)">Boys</h3><div class="fig" id="figb"></div><div id="msb"></div><div class="alert" id="alb"></div></div>
+    </div>
+  </div>
+  <div class="mn">
+    <div><b>Oestrogen</b>breast, red→pink vaginal mucosa, labia minora</div>
+    <div><b>LH / FSH</b>testicular enlargement</div>
+    <div><b>Adrenal androgens</b>pubic hair, acne, voice, muscle</div>
+    <div><b>Remember</b>Precocious girls → usually normal-early · boys → look for pathology</div>
+  </div>
+</section>
+
+<!-- 5. FLOWCHART STEPPER -->
+<section class="blk reveal" id="flow" style="--sec:var(--amber)">
+  <div class="eyebrow">5 · Diagnose it</div>
+  <h2>Step through the clinical reasoning</h2>
+  <p class="lead">Pick a presentation, then answer one question at a time, the way you would on a ward round.</p>
+  <div class="btns" id="fbtns"></div>
+  <div class="panel">
+    <div class="trail" id="trail"></div>
+    <div id="qwrap"></div>
+  </div>
+</section>
+
+<!-- 6. EXPLORER -->
+<section class="blk reveal" id="explore" style="--sec:var(--cyan)">
+  <div class="eyebrow">6 · Disease explorer</div>
+  <h2>31 diseases, one scheme each</h2>
+  <p class="lead">Hover or tap a card to flip it, then open the full <b>What → Clinical → Diagnosis → Treatment</b> scheme.</p>
+  <div class="tools">
+    <div class="btns" id="xbtns" style="margin:0"></div>
+    <input id="xq" type="search" placeholder="Search e.g. Turner, ADH, café-au-lait…" aria-label="Search diseases">
+  </div>
+  <div class="cards" id="xcards"></div>
+</section>
+
+<!-- 7. FLASHCARDS -->
+<section class="blk reveal" id="cards" style="--sec:var(--blue)">
+  <div class="eyebrow">7 · Flashcards</div>
+  <h2>Tap to flip</h2>
+  <p class="lead">High-yield facts and numbers from the lecture.</p>
+  <div class="fc" id="fc"><div class="inner"><div class="face front" id="fcq"></div><div class="face back" id="fca"></div></div></div>
+  <div class="fcnav"><button class="btn" id="fcp">◀ Prev</button><span id="fcn"></span><button class="btn" id="fcnx">Next ▶</button><button class="btn" id="fcs">🔀 Shuffle</button></div>
+</section>
+
+<!-- 8. QUIZ -->
+<section class="blk reveal" id="quiz" style="--sec:var(--green)">
+  <div class="eyebrow">8 · Exam-style quiz</div>
+  <h2>Best of five</h2>
+  <p class="lead">Pick an answer to see whether it's right and why. <span class="score" id="score"></span></p>
+  <div class="qz" id="qz"></div>
+  <p style="margin-top:14px"><button class="btn" id="qreset">↻ Reset quiz</button></p>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><button class="close" id="mclose" aria-label="Close">✕</button><h3 id="mt"></h3><div class="sch" id="ms"></div><div id="mp"></div></div></div>
+
+<footer>
+  Visual study companion to “How to study Endocrine, Growth, D.M for MRCPCH Part 1 FOP/TAS — Lecture 1” (Dr. Ahmed Yousef, 2021). Disease schemes and interactive content add standard paediatric endocrinology; check against current guidelines. Growth curves and puberty ranges are schematic.<br>
+  Prefer the printable sheets? <a href="./">Open the classic version (Ver.2)</a>.
+</footer>
+
+<script>
+const DISEASES = [{"name": "Growth hormone deficiency (GHD)", "cat": "growth", "exam": true, "what": "<ul><li>↓ GH → ↓ IGF-1 → poor postnatal growth<\/li><li><b>Congenital:<\/b> idiopathic isolated, septo-optic dysplasia, midline defects (cleft), PROP1/POU1F1<\/li><li><b>Acquired:<\/b> craniopharyngioma, cranial irradiation, trauma, infection<\/li><\/ul>", "cli": "<ul><li>Neonate: <b>hypoglycaemia<\/b>, prolonged jaundice, <b>micropenis<\/b> (if LH/FSH also low)<\/li><li>Child: short, <b>low velocity<\/b>, chubby (truncal fat), immature \"cherubic\" face, high voice<\/li><li>Weight centile &gt; height centile<\/li><\/ul>", "dx": "<ul><li>↓ IGF-1 &amp; IGFBP-3 (screen)<\/li><li><b>2 GH stimulation tests<\/b> with low peak (glucagon, arginine, clonidine; ITT only in specialist centres)<\/li><li>Sex-steroid priming in peripubertal children<\/li><li>Delayed bone age<\/li><li><b>MRI pituitary<\/b>; test other axes (TSH, ACTH, LH/FSH, ADH)<\/li><\/ul>", "rx": "<ul><li>Daily SC <b>recombinant GH<\/b> (somatropin)<\/li><li>Monitor velocity, IGF-1, thyroid function (GH can unmask hypothyroidism)<\/li><li>Replace other deficits (hydrocortisone, thyroxine)<\/li><li>Side-effects: headache/BIH, SUFE, scoliosis, insulin resistance<\/li><\/ul>", "pearl": "neonatal hypoglycaemia + micropenis + prolonged jaundice → think <b>hypopituitarism<\/b> (septo-optic dysplasia: absent septum pellucidum, optic nerve hypoplasia, nystagmus)."}, {"name": "Cushing syndrome", "cat": "growth", "exam": true, "what": "<ul><li>Excess glucocorticoid<\/li><li>Most common cause in children: <b>iatrogenic<\/b> (exogenous steroids)<\/li><li>ACTH-dependent: pituitary adenoma = <b>Cushing disease<\/b> (older children), ectopic (rare)<\/li><li>ACTH-independent: <b>adrenal tumour<\/b> (more common &lt; 5 y), McCune–Albright<\/li><\/ul>", "cli": "<ul><li><b>Weight gain + growth failure<\/b><\/li><li>Moon face, buffalo hump, purple striae, acne, hirsutism<\/li><li>Hypertension, hyperglycaemia, osteoporosis, proximal myopathy<\/li><li>Emotional lability; delayed bone age<\/li><\/ul>", "dx": "<ul><li><b>Confirm excess:<\/b> 24-h urine free cortisol ↑, loss of diurnal rhythm (midnight cortisol ↑), <b>low-dose dexamethasone<\/b> → fails to suppress<\/li><li><b>Find source:<\/b> ACTH low → adrenal (CT/MRI adrenals); ACTH high → high-dose dex/CRH test, MRI pituitary, petrosal sinus sampling<\/li><\/ul>", "rx": "<ul><li>Iatrogenic: wean steroids <b>slowly<\/b> (adrenal suppression → crisis risk)<\/li><li>Cushing disease: <b>transsphenoidal surgery<\/b> (± pituitary radiotherapy)<\/li><li>Adrenal tumour: adrenalectomy<\/li><li>Post-op glucocorticoid cover until the axis recovers<\/li><\/ul>", "pearl": "simple obesity → <b>tall<\/b> for age with normal/advanced bone age. Cushing → <b>short<\/b> and slow-growing. Obesity with poor growth = Cushing or hypothyroidism until proven otherwise."}, {"name": "Turner syndrome", "cat": "growth", "exam": true, "what": "<ul><li>Loss of all or part of one X: <b>45,X<\/b> (~50%), mosaicism, isochromosome Xq<\/li><li>~1 in 2,500 girls<\/li><li>SHOX haploinsufficiency → short stature; ovarian dysgenesis<\/li><\/ul>", "cli": "<ul><li>Neonate: <b>lymphoedema<\/b> of hands/feet, neck webbing<\/li><li>Short stature, wide-spaced nipples, low hairline, cubitus valgus, short 4th metacarpals, nail hypoplasia<\/li><li><b>Delayed puberty / primary amenorrhoea<\/b><\/li><li>Coarctation, <b>bicuspid aortic valve<\/b>, horseshoe kidney, hypothyroidism, hearing loss, coeliac<\/li><li>Normal IQ (visuospatial difficulties)<\/li><\/ul>", "dx": "<ul><li><b>Karyotype<\/b> (any unexplained short girl)<\/li><li>↑ FSH/LH (hypergonadotropic)<\/li><li>Echo + cardiac MRI, renal USS, TFTs, coeliac serology, audiology<\/li><\/ul>", "rx": "<ul><li><b>GH<\/b> (NICE) to improve final height<\/li><li><b>Oestrogen<\/b> induction from ~11–12 y, then progesterone for cycles<\/li><li>Lifelong cardiac surveillance (aortic dissection risk)<\/li><li>Fertility: egg donation; psychological support<\/li><\/ul>", "pearl": "GH therapy in Turner can cause <b>oedema<\/b>. Noonan looks similar but affects <b>both sexes<\/b>, has a normal karyotype and <b>pulmonary stenosis<\/b>."}, {"name": "Achondroplasia", "cat": "growth", "exam": false, "what": "<ul><li>Autosomal dominant, <b>FGFR3 gain-of-function<\/b> → impaired endochondral ossification<\/li><li>~80% new mutations (↑ paternal age)<\/li><li>Commonest skeletal dysplasia<\/li><\/ul>", "cli": "<ul><li><b>Rhizomelic<\/b> (proximal) short limbs, disproportionate<\/li><li>Macrocephaly, frontal bossing, midface hypoplasia<\/li><li>Trident hands, lumbar lordosis, bowed legs<\/li><li>Normal intelligence<\/li><li>Risks: <b>foramen magnum stenosis<\/b> (apnoea, sudden death), hydrocephalus, otitis media, spinal stenosis<\/li><\/ul>", "dx": "<ul><li>Clinical + skeletal survey (narrow interpedicular distance, short tubular bones)<\/li><li>FGFR3 genetic test<\/li><li>Often prenatal USS (short femurs)<\/li><li>Achondroplasia-specific growth charts<\/li><\/ul>", "rx": "<ul><li>MDT; sleep study &amp; MRI craniocervical junction in infancy<\/li><li>Decompression surgery if cord compression<\/li><li><b>Vosoritide<\/b> (CNP analogue) to improve growth<\/li><li>GH not effective<\/li><\/ul>", "pearl": ""}, {"name": "Russell–Silver syndrome", "cat": "growth", "exam": false, "what": "<ul><li>Imprinting disorder: <b>11p15 hypomethylation<\/b> (H19/IGF2) or <b>maternal UPD7<\/b><\/li><li>Mostly sporadic<\/li><\/ul>", "cli": "<ul><li>Severe <b>IUGR<\/b>, postnatal short stature<\/li><li><b>Relative macrocephaly<\/b>, small triangular face, prominent forehead<\/li><li><b>Body asymmetry<\/b>, 5th-finger clinodactyly<\/li><li>Feeding difficulty, low BMI, fasting <b>hypoglycaemia<\/b><\/li><\/ul>", "dx": "<ul><li>Clinical score (Netchine–Harbison)<\/li><li>Methylation studies at 11p15; UPD7 testing<\/li><\/ul>", "rx": "<ul><li>Nutrition; prevent hypoglycaemia<\/li><li><b>GH<\/b> (SGA without catch-up)<\/li><li>Leg-length correction for asymmetry<\/li><li>Watch for early adrenarche/puberty<\/li><\/ul>", "pearl": ""}, {"name": "Prader–Willi syndrome", "cat": "growth", "exam": false, "what": "<ul><li>Loss of <b>paternal<\/b> 15q11–q13: deletion (~70%), maternal UPD (~25%), imprinting defect<\/li><li>Hypothalamic dysfunction; <b>ghrelin ↑<\/b><\/li><\/ul>", "cli": "<ul><li>Neonate: severe <b>hypotonia<\/b>, poor suck, failure to thrive<\/li><li>From 2–4 y: <b>hyperphagia<\/b> → obesity<\/li><li>Short stature, small hands/feet, almond eyes<\/li><li><b>Hypogonadism<\/b> (cryptorchidism), learning difficulty, behaviour (skin picking)<\/li><\/ul>", "dx": "<ul><li><b>Methylation analysis<\/b> of 15q11–13 (detects all types)<\/li><li>Then FISH/microarray for deletion vs UPD<\/li><\/ul>", "rx": "<ul><li><b>GH<\/b> (NICE): improves height, muscle, body composition (sleep study first)<\/li><li>Strict food security, diet, exercise<\/li><li>Sex-steroid replacement<\/li><li>Watch for OSA, diabetes, scoliosis<\/li><\/ul>", "pearl": "the same region lost from the <b>maternal<\/b> chromosome causes <b>Angelman<\/b> syndrome."}, {"name": "Chronic illness & psychosocial short stature", "cat": "growth", "exam": false, "what": "<ul><li>Undernutrition, inflammation and steroids suppress the GH–IGF-1 axis<\/li><li><b>Coeliac<\/b>, <b>Crohn's<\/b>, CKD, CF, congenital heart disease<\/li><li>Emotional deprivation → functional GH suppression<\/li><\/ul>", "cli": "<ul><li>Weight falls <b>before / more than<\/b> height<\/li><li>Delayed puberty and bone age<\/li><li>Growth failure may <b>precede GI symptoms<\/b> in Crohn's and coeliac<\/li><li>Psychosocial: hyperphagia, bizarre eating, poor sleep<\/li><\/ul>", "dx": "<ul><li><b>Anti-TTG IgA<\/b> + total IgA → duodenal biopsy<\/li><li>FBC, CRP/ESR, faecal calprotectin, albumin<\/li><li>U&amp;E, creatinine<\/li><li>Psychosocial: GH tests may be low but <b>normalise<\/b> after removal from the environment<\/li><\/ul>", "rx": "<ul><li>Treat the disease: <b>gluten-free diet<\/b>; Crohn's → exclusive enteral nutrition<\/li><li>Optimise calories; minimise steroids<\/li><li>CKD: GH (NICE)<\/li><li>Psychosocial: safeguarding, change of environment → rapid catch-up<\/li><\/ul>", "pearl": ""}, {"name": "Marfan syndrome", "cat": "growth", "exam": false, "what": "<ul><li>Autosomal dominant, <b>FBN1<\/b> (fibrillin-1) mutation<\/li><li>Connective tissue disorder; ~25% new mutations<\/li><\/ul>", "cli": "<ul><li>Tall, long limbs (arm span &gt; height), <b>arachnodactyly<\/b><\/li><li>Pectus, scoliosis, joint hypermobility, high-arched palate<\/li><li>Eye: <b>lens dislocation upward<\/b>, myopia<\/li><li>Heart: <b>aortic root dilatation<\/b>, mitral valve prolapse<\/li><li>Normal intelligence<\/li><\/ul>", "dx": "<ul><li>Revised Ghent criteria<\/li><li><b>Echo<\/b> (aortic root Z-score)<\/li><li>Slit-lamp exam<\/li><li>FBN1 genetic testing<\/li><\/ul>", "rx": "<ul><li><b>β-blocker or losartan<\/b> to slow aortic dilatation<\/li><li>Annual echo; elective aortic root surgery<\/li><li>Avoid contact/isometric sports<\/li><li>Ophthalmology, orthopaedics<\/li><\/ul>", "pearl": ""}, {"name": "Homocystinuria", "cat": "growth", "exam": false, "what": "<ul><li>Autosomal recessive, <b>cystathionine β-synthase<\/b> deficiency<\/li><li>↑ homocysteine &amp; methionine<\/li><\/ul>", "cli": "<ul><li>Marfanoid habitus<\/li><li>Lens dislocation <b>downward<\/b><\/li><li><b>Learning difficulty<\/b>, seizures<\/li><li><b>Thromboembolism<\/b>, osteoporosis<\/li><\/ul>", "dx": "<ul><li>UK newborn bloodspot screening<\/li><li>Plasma total homocysteine ↑↑, methionine ↑<\/li><li>Enzyme / genetic testing<\/li><\/ul>", "rx": "<ul><li>Trial of <b>pyridoxine (B6)<\/b>: ~50% respond<\/li><li>Low-methionine diet, <b>betaine<\/b>, folate, B12<\/li><li>Avoid prolonged immobility/thrombosis risk<\/li><\/ul>", "pearl": "Marfan → lens <b>up<\/b>, normal IQ. Homocystinuria → lens <b>down<\/b>, learning difficulty, clots."}, {"name": "Beckwith–Wiedemann syndrome", "cat": "growth", "exam": false, "what": "<ul><li>Overgrowth imprinting disorder at <b>11p15<\/b> (↑ IGF2 expression)<\/li><li>Mostly sporadic<\/li><\/ul>", "cli": "<ul><li><b>Macrosomia<\/b>, <b>macroglossia<\/b><\/li><li><b>Exomphalos<\/b>/umbilical hernia<\/li><li>Ear lobe creases/pits, hemihypertrophy<\/li><li>Neonatal <b>hypoglycaemia<\/b> (hyperinsulinism)<\/li><li>↑ risk of <b>Wilms tumour, hepatoblastoma<\/b><\/li><\/ul>", "dx": "<ul><li>Clinical criteria<\/li><li>11p15 methylation testing<\/li><\/ul>", "rx": "<ul><li>Treat hypoglycaemia<\/li><li>Tumour surveillance: <b>abdominal USS every 3 months<\/b> to ~7 y (± AFP in infancy)<\/li><li>Tongue reduction if airway/feeding problems<\/li><\/ul>", "pearl": ""}, {"name": "Sotos syndrome (cerebral gigantism)", "cat": "growth", "exam": false, "what": "<ul><li><b>NSD1<\/b> mutation/deletion; mostly de novo<\/li><li>Overgrowth syndrome<\/li><\/ul>", "cli": "<ul><li>Tall, <b>macrocephaly<\/b>, prominent forehead, down-slanting eyes, pointed chin<\/li><li><b>Advanced bone age<\/b><\/li><li>Learning difficulty, hypotonia, clumsiness<\/li><li>Final adult height often only high-normal<\/li><\/ul>", "dx": "<ul><li>Clinical picture + NSD1 testing<\/li><li>Normal endocrine tests<\/li><\/ul>", "rx": "<ul><li>Supportive: developmental, educational, cardiac/renal checks<\/li><\/ul>", "pearl": ""}, {"name": "Pituitary gigantism (GH excess)", "cat": "growth", "exam": false, "what": "<ul><li>GH excess <b>before epiphyseal fusion<\/b> (after fusion = acromegaly)<\/li><li>Somatotroph adenoma; associations: <b>McCune–Albright<\/b>, MEN1, AIP mutation, Carney complex<\/li><\/ul>", "cli": "<ul><li>Rapid linear growth, tall<\/li><li>Large hands/feet, coarse features, sweating<\/li><li>Headache, visual field loss (macroadenoma)<\/li><li>Glucose intolerance<\/li><\/ul>", "dx": "<ul><li><b>IGF-1 ↑<\/b><\/li><li><b>OGTT: GH fails to suppress<\/b><\/li><li>MRI pituitary; visual fields<\/li><\/ul>", "rx": "<ul><li><b>Transsphenoidal surgery<\/b><\/li><li>Somatostatin analogues (<b>octreotide<\/b>), <b>pegvisomant<\/b> (GH receptor blocker)<\/li><li>Radiotherapy if residual disease<\/li><\/ul>", "pearl": ""}, {"name": "Central precocious puberty (CPP)", "cat": "puberty", "exam": true, "what": "<ul><li>Early activation of <b>pulsatile GnRH<\/b> → normal puberty, just too early<\/li><li>Girls: ~90% <b>idiopathic<\/b><\/li><li>Boys: often <b>organic<\/b>: hypothalamic hamartoma, tumours, hydrocephalus, NF1, post-irradiation/infection, trauma<\/li><li>Severe hypothyroidism (Van Wyk–Grumbach)<\/li><\/ul>", "cli": "<ul><li>Signs <b>consonant<\/b> (normal order)<\/li><li>Girls: breast → pubic hair → menarche<\/li><li>Boys: <b>bilateral testicular enlargement<\/b> (&gt; 4 mL)<\/li><li>Growth acceleration → tall now, <b>short final height<\/b> (early fusion)<\/li><li>Hamartoma → <b>gelastic<\/b> (laughing) seizures<\/li><\/ul>", "dx": "<ul><li>LH-predominant response to <b>GnRH stimulation<\/b> (basal LH may already be pubertal)<\/li><li><b>Advanced bone age<\/b><\/li><li>Pelvic USS: enlarged uterus/ovaries<\/li><li><b>MRI brain<\/b><\/li><\/ul>", "rx": "<ul><li>Treat cause<\/li><li><b>Depot GnRH agonist<\/b> (triptorelin, leuprorelin): continuous GnRH → down-regulation<\/li><li>Continue until normal pubertal age; puberty resumes on stopping<\/li><li>Psychological support<\/li><\/ul>", "pearl": "GnRH agonist works by <b>continuous<\/b> stimulation causing receptor down-regulation (the GnRH paradox from tab 1)."}, {"name": "Congenital adrenal hyperplasia (21-hydroxylase deficiency)", "cat": "puberty", "exam": true, "what": "<ul><li>Autosomal recessive, <b>CYP21A2<\/b> (~95% of CAH)<\/li><li>↓ Cortisol &amp; aldosterone → ↑ ACTH → adrenal hyperplasia<\/li><li>Precursors (<b>17-OHP<\/b>) shunted to <b>androgens<\/b><\/li><li>Forms: salt-wasting (~75%), simple virilising, non-classic<\/li><\/ul>", "cli": "<ul><li><b>Girls (46,XX):<\/b> ambiguous/virilised genitalia, normal uterus &amp; ovaries<\/li><li><b>Boys:<\/b> normal genitalia → <b>salt-losing crisis at 1–3 weeks<\/b>: vomiting, weight loss, shock<\/li><li>Simple virilising: early pubic hair, fast growth, advanced BA → short adult<\/li><li>Non-classic: premature adrenarche, hirsutism, irregular menses<\/li><\/ul>", "dx": "<ul><li><b>17-OHP ↑↑<\/b> (after 36 h of age)<\/li><li><b>Na ↓, K ↑<\/b>, glucose ↓, renin ↑<\/li><li>Karyotype + pelvic USS (ambiguous genitalia)<\/li><li>Synacthen test for non-classic<\/li><\/ul>", "rx": "<ul><li><b>Hydrocortisone<\/b> (replace cortisol, suppress ACTH)<\/li><li><b>Fludrocortisone<\/b> + NaCl supplements in infancy<\/li><li><b>Sick-day rules<\/b>: double/triple dose; emergency IM hydrocortisone kit<\/li><li>Monitor growth, BA, 17-OHP/androstenedione; MDT re genital surgery<\/li><\/ul>", "pearl": "<b>11β-hydroxylase<\/b> deficiency also virilises but causes <b>hypertension<\/b> (↑ DOC) and hypokalaemia, not salt loss. Collapsed male neonate + hyponatraemia + hyperkalaemia → CAH until proven otherwise."}, {"name": "Adrenal crisis (emergency)", "cat": "puberty", "exam": true, "what": "<ul><li>Acute cortisol (± aldosterone) deficiency<\/li><li>Triggers: intercurrent illness, surgery, missed doses, <b>sudden stop of long-term steroids<\/b><\/li><li>Underlying: CAH, Addison's, hypopituitarism, adrenal suppression<\/li><\/ul>", "cli": "<ul><li>Vomiting, abdominal pain, lethargy<\/li><li><b>Hypotension / shock<\/b><\/li><li><b>Hypoglycaemia<\/b>, hyponatraemia, hyperkalaemia<\/li><li>Hyperpigmentation if ACTH ↑ (primary)<\/li><\/ul>", "dx": "<ul><li>Clinical: <b>do not delay treatment<\/b><\/li><li>Take blood first if possible: cortisol, ACTH, glucose, U&amp;E (± renin, 17-OHP)<\/li><li>Confirm later with Synacthen test<\/li><\/ul>", "rx": "<ul><li><b>IV/IM hydrocortisone<\/b> now: <b>25 mg<\/b> (&lt; 1 y) · <b>50 mg<\/b> (1–5 y) · <b>100 mg<\/b> (≥ 6 y)<\/li><li>0.9% saline bolus for shock<\/li><li>10% glucose 2 mL/kg if hypoglycaemic<\/li><li>Then 6-hourly hydrocortisone/infusion; treat trigger<\/li><\/ul>", "pearl": "doses follow UK (BSPED) emergency guidance. Check your local protocol."}, {"name": "McCune–Albright syndrome", "cat": "puberty", "exam": true, "what": "<ul><li>Post-zygotic (mosaic) <b>activating GNAS<\/b> mutation → Gsα always \"on\" → ↑ cAMP<\/li><li>Example of a <b>G-protein disorder<\/b> (tab 1)<\/li><\/ul>", "cli": "<ul><li>Triad: <b>peripheral precocious puberty<\/b> (girls: recurrent ovarian cysts, vaginal bleeding)<\/li><li><b>Café-au-lait<\/b> macules: irregular \"coast of Maine\", midline cut-off<\/li><li><b>Polyostotic fibrous dysplasia<\/b> → fractures, deformity<\/li><li>Also: hyperthyroidism, GH excess, Cushing, renal phosphate wasting<\/li><\/ul>", "dx": "<ul><li>Clinical<\/li><li>Oestradiol ↑, <b>LH/FSH suppressed<\/b><\/li><li>Pelvic USS: ovarian cysts<\/li><li>Bone scan / skeletal survey; screen other endocrine axes<\/li><\/ul>", "rx": "<ul><li>Precocious puberty: <b>aromatase inhibitor<\/b> (letrozole) or tamoxifen; GnRH agonist <b>doesn't work<\/b><\/li><li>Treat other endocrinopathies<\/li><li>Bisphosphonates for bone pain; orthopaedics<\/li><\/ul>", "pearl": "NF1 café-au-lait = smooth \"coast of <b>California<\/b>\". McCune–Albright = jagged \"coast of <b>Maine<\/b>\"."}, {"name": "Premature thelarche", "cat": "puberty", "exam": false, "what": "<ul><li>Isolated breast development, usually <b>6 months–2 years<\/b><\/li><li>Transient FSH-driven oestrogen activity; benign<\/li><\/ul>", "cli": "<ul><li>Breast bud(s), often fluctuating, may be unilateral<\/li><li><b>No<\/b> growth spurt, no pubic hair, no menses<\/li><li>Nipple/areola immature<\/li><\/ul>", "dx": "<ul><li>Clinical; <b>normal velocity &amp; bone age<\/b><\/li><li>If doubt: pelvic USS (prepubertal uterus), LH prepubertal<\/li><\/ul>", "rx": "<ul><li>Reassurance; usually regresses<\/li><li>Review growth at 3–6 months: progression → evaluate for CPP<\/li><\/ul>", "pearl": ""}, {"name": "Premature adrenarche (pubarche)", "cat": "puberty", "exam": false, "what": "<ul><li>Early maturation of the adrenal <b>zona reticularis<\/b> → ↑ DHEAS<\/li><li>More common in girls, ages 6–8; linked to obesity and low birthweight<\/li><\/ul>", "cli": "<ul><li>Pubic/axillary hair, <b>body odour<\/b>, mild acne<\/li><li><b>No<\/b> clitoromegaly, no breast/testicular enlargement<\/li><li>Normal or slightly ↑ velocity<\/li><\/ul>", "dx": "<ul><li>DHEAS mildly ↑ for age<\/li><li><b>17-OHP<\/b> to exclude non-classic CAH<\/li><li>Bone age normal/mildly advanced<\/li><li>Red flags (rapid virilisation, very high DHEAS/testosterone) → adrenal tumour imaging<\/li><\/ul>", "rx": "<ul><li>Reassurance and follow-up<\/li><li>Later risk of <b>PCOS<\/b> &amp; insulin resistance → healthy weight<\/li><\/ul>", "pearl": ""}, {"name": "Kallmann syndrome", "cat": "puberty", "exam": false, "what": "<ul><li>Failed migration of GnRH neurons with olfactory neurons<\/li><li><b>Hypogonadotropic hypogonadism + anosmia<\/b><\/li><li>Genes: ANOS1 (X-linked), FGFR1, others<\/li><\/ul>", "cli": "<ul><li>Absent/incomplete puberty, eunuchoid proportions<\/li><li><b>Anosmia/hyposmia<\/b><\/li><li>Micropenis, cryptorchidism (boys)<\/li><li>± renal agenesis, mirror movements, cleft lip/palate<\/li><\/ul>", "dx": "<ul><li><b>↓ LH/FSH<\/b> with ↓ testosterone/oestradiol<\/li><li>Smell testing<\/li><li>MRI: absent/hypoplastic olfactory bulbs; normal pituitary<\/li><li>Genetic testing<\/li><\/ul>", "rx": "<ul><li>Induce puberty: <b>testosterone<\/b> (boys) / <b>oestrogen<\/b> (girls)<\/li><li>Fertility: <b>hCG + FSH<\/b> or <b>pulsatile GnRH<\/b><\/li><\/ul>", "pearl": ""}, {"name": "Klinefelter syndrome", "cat": "puberty", "exam": true, "what": "<ul><li><b>47,XXY<\/b> (~1 in 600 males)<\/li><li>Primary testicular failure → <b>hypergonadotropic<\/b> hypogonadism<\/li><\/ul>", "cli": "<ul><li><b>Tall<\/b>, long legs<\/li><li><b>Small firm testes<\/b> (stay &lt; 4–5 mL), puberty starts but stalls<\/li><li><b>Gynaecomastia<\/b>, sparse body hair<\/li><li>Speech/learning and behaviour difficulties<\/li><li>Infertility (azoospermia)<\/li><\/ul>", "dx": "<ul><li><b>Karyotype<\/b><\/li><li>↑ LH/FSH, ↓/low-normal testosterone<\/li><\/ul>", "rx": "<ul><li><b>Testosterone<\/b> replacement from puberty<\/li><li>Educational support<\/li><li>Fertility: testicular sperm extraction (TESE)<\/li><li>Surgery for persistent gynaecomastia<\/li><\/ul>", "pearl": ""}, {"name": "Craniopharyngioma", "cat": "puberty", "exam": false, "what": "<ul><li>Benign suprasellar tumour from <b>Rathke's pouch<\/b> remnant<\/li><li>Commonest pituitary-region tumour in children<\/li><\/ul>", "cli": "<ul><li>Headache, vomiting (↑ ICP)<\/li><li><b>Bitemporal hemianopia<\/b><\/li><li><b>Growth failure<\/b> (GHD), <b>delayed puberty<\/b><\/li><li><b>Diabetes insipidus<\/b> (polyuria/polydipsia)<\/li><\/ul>", "dx": "<ul><li>MRI/CT: cystic suprasellar mass with <b>calcification<\/b><\/li><li>Visual fields<\/li><li>Full pituitary function tests<\/li><\/ul>", "rx": "<ul><li>Surgery ± radiotherapy<\/li><li>Lifelong <b>hormone replacement<\/b> (GH, thyroxine, hydrocortisone, sex steroids, desmopressin)<\/li><li>Watch for hypothalamic obesity<\/li><\/ul>", "pearl": ""}, {"name": "Gynaecomastia", "cat": "puberty", "exam": false, "what": "<ul><li>Benign male breast tissue from <b>↑ oestrogen : androgen ratio<\/b><\/li><li>Physiological: newborn, <b>puberty (~75% of boys)<\/b><\/li><li>Pathological: obesity, Klinefelter, partial androgen insensitivity, drugs, tumours, liver disease, hyperthyroidism<\/li><\/ul>", "cli": "<ul><li>Firm, often tender, rubbery disc under the areola (± unilateral)<\/li><li>Pubertal: early-mid puberty, regresses within <b>2 years<\/b><\/li><li>Fat only (no disc) = pseudogynaecomastia (obesity)<\/li><\/ul>", "dx": "<ul><li>Clinical; <b>examine testes<\/b> (tumour, small in Klinefelter)<\/li><li>Drug history: cannabis, anabolic steroids, spironolactone, ketoconazole<\/li><li>If prepubertal, large or progressive: LH/FSH, testosterone, oestradiol, β-hCG, prolactin, LFT, TFT, karyotype<\/li><\/ul>", "rx": "<ul><li><b>Reassurance<\/b>, support, weight loss<\/li><li>Stop causative drug<\/li><li>Persistent/painful: tamoxifen (specialist)<\/li><li>Surgery if persisting after puberty or distress<\/li><\/ul>", "pearl": ""}, {"name": "Central (cranial) diabetes insipidus", "cat": "pituitary", "exam": true, "what": "<ul><li><b>↓ ADH secretion<\/b> → kidneys can't concentrate urine<\/li><li>Causes: idiopathic, <b>craniopharyngioma<\/b>, germinoma, <b>LCH<\/b>, head injury, neurosurgery, septo-optic dysplasia, meningitis, genetic (AVP)<\/li><\/ul>", "cli": "<ul><li>Polyuria, <b>polydipsia<\/b> (craves water, drinks at night), nocturia/enuresis<\/li><li>Infants: irritability, fever, FTT, <b>hypernatraemic dehydration<\/b><\/li><li>Other pituitary/tumour features<\/li><\/ul>", "dx": "<ul><li>Serum Na/osmolality ↑, urine osmolality inappropriately low<\/li><li>Water deprivation → no concentration; <b>responds to desmopressin<\/b><\/li><li>Plasma ADH/copeptin ↓<\/li><li><b>MRI<\/b>: loss of posterior pituitary bright spot, stalk thickening (germinoma, LCH)<\/li><\/ul>", "rx": "<ul><li><b>Desmopressin<\/b> (DDAVP): oral, sublingual or nasal<\/li><li>Risk: <b>hyponatraemia<\/b> (allow a daily breakthrough of urine)<\/li><li>Treat cause; repeat MRI if idiopathic (germinoma can appear later)<\/li><\/ul>", "pearl": ""}, {"name": "Nephrogenic diabetes insipidus", "cat": "pituitary", "exam": false, "what": "<ul><li>Kidney <b>resistant to ADH<\/b> (receptor-resistance syndrome)<\/li><li>Congenital: X-linked <b>AVPR2 (V2)<\/b> mutation (~90%); AR <b>aquaporin-2<\/b><\/li><li>Acquired: <b>lithium<\/b>, hypercalcaemia, hypokalaemia, obstructive uropathy<\/li><\/ul>", "cli": "<ul><li>Boys in early infancy: polyuria, vomiting, <b>hypernatraemic dehydration<\/b>, fever, FTT<\/li><li>Hydronephrosis/megabladder from high flow<\/li><li>Learning difficulty if repeated hypernatraemia<\/li><\/ul>", "dx": "<ul><li>Dilute urine despite high serum osmolality<\/li><li><b>No response to desmopressin<\/b><\/li><li>ADH/copeptin <b>normal or ↑<\/b><\/li><li>Genetic testing<\/li><\/ul>", "rx": "<ul><li>Free access to water<\/li><li>Low-solute (low salt/protein) diet<\/li><li><b>Thiazide<\/b> diuretic (paradoxical ↓ urine) ± amiloride<\/li><li><b>NSAID<\/b> (indomethacin)<\/li><\/ul>", "pearl": ""}, {"name": "SIADH", "cat": "pituitary", "exam": true, "what": "<ul><li><b>ADH ↑<\/b> despite low osmolality → water retention, dilutional hyponatraemia<\/li><li>Causes: CNS (meningitis, head injury, tumour), lung (<b>pneumonia<\/b>, TB, ventilation), post-operative, pain, drugs (<b>carbamazepine<\/b>, vincristine, cyclophosphamide)<\/li><\/ul>", "cli": "<ul><li><b>Euvolaemic<\/b> (no oedema, no dehydration)<\/li><li>Headache, nausea, lethargy, confusion<\/li><li>Severe/rapid fall: <b>seizures<\/b>, coma<\/li><\/ul>", "dx": "<ul><li>Na &lt; 135, serum osmolality &lt; 275<\/li><li>Urine osmolality <b>&gt; 100<\/b> (inappropriately concentrated)<\/li><li>Urine Na <b>&gt; 30 mmol/L<\/b><\/li><li>Normal thyroid, adrenal and renal function<\/li><\/ul>", "rx": "<ul><li><b>Fluid restriction<\/b>; use isotonic fluids<\/li><li>Seizures: <b>3% hypertonic saline<\/b><\/li><li>Correct slowly (≤ 8–10 mmol/L per 24 h) → avoid osmotic demyelination<\/li><li>Treat the cause<\/li><\/ul>", "pearl": "<b>cerebral salt wasting<\/b> also gives low Na + high urine Na, but the child is <b>hypovolaemic<\/b>. It needs salt and fluid, not restriction."}, {"name": "Prolactinoma / hyperprolactinaemia", "cat": "pituitary", "exam": false, "what": "<ul><li>Lactotroph adenoma → <b>PRL ↑<\/b> → ↓ GnRH<\/li><li>Other causes of ↑PRL: <b>drugs<\/b> (antipsychotics, metoclopramide), <b>hypothyroidism<\/b> (↑TRH), stalk compression, pregnancy, renal failure<\/li><\/ul>", "cli": "<ul><li>Adolescent girls: <b>amenorrhoea<\/b>, <b>galactorrhoea<\/b><\/li><li>Boys: often macroadenoma → headache, visual field loss, delayed puberty<\/li><li>Low bone density<\/li><\/ul>", "dx": "<ul><li>Serum prolactin ↑ (repeat; exclude macroprolactin)<\/li><li>TFT, pregnancy test, drug review<\/li><li>MRI pituitary; visual fields<\/li><\/ul>", "rx": "<ul><li><b>Dopamine agonist<\/b>: cabergoline (or bromocriptine): shrinks tumour<\/li><li>Surgery if resistant or apoplexy<\/li><li>Stop causative drug if possible<\/li><\/ul>", "pearl": ""}, {"name": "Congenital hypothyroidism", "cat": "pituitary", "exam": true, "what": "<ul><li>~1 in 3,000 births<\/li><li><b>Thyroid dysgenesis<\/b> (~85%: ectopic, hypoplastic, absent)<\/li><li>Dyshormonogenesis (AR; e.g. Pendred with deafness)<\/li><li>Central (TSH deficiency): missed by TSH screening<\/li><\/ul>", "cli": "<ul><li>Often normal at birth (maternal T4)<\/li><li><b>Prolonged jaundice<\/b>, poor feeding, constipation, sleepy<\/li><li><b>Macroglossia<\/b>, umbilical hernia, large fontanelle, hypotonia, coarse facies, hoarse cry<\/li><li>Untreated → <b>intellectual disability<\/b>, short stature<\/li><\/ul>", "dx": "<ul><li><b>Newborn bloodspot<\/b> (day 5): ↑ TSH<\/li><li>Confirm: venous TSH ↑, FT4 ↓<\/li><li>Thyroid USS / isotope scan (shows cause; doesn't delay Rx)<\/li><\/ul>", "rx": "<ul><li><b>Levothyroxine<\/b> started within the first 2 weeks (~10–15 µg/kg/day)<\/li><li>Frequent TFT monitoring to keep FT4 upper-normal<\/li><li>Good outcome if early<\/li><\/ul>", "pearl": ""}, {"name": "Acquired hypothyroidism: Hashimoto's thyroiditis", "cat": "pituitary", "exam": true, "what": "<ul><li><b>Autoimmune<\/b> (lymphocytic) thyroiditis: commonest cause in children<\/li><li>Girls &gt; boys; associations: <b>Down, Turner<\/b>, type 1 DM, coeliac, vitiligo<\/li><li>Others: iodine deficiency (worldwide), post-irradiation<\/li><\/ul>", "cli": "<ul><li><b>Growth failure<\/b> with weight gain (short &amp; overweight)<\/li><li><b>Goitre<\/b> (firm, non-tender), tiredness, cold intolerance, constipation, dry skin<\/li><li>Delayed puberty <i>or<\/i> precocious puberty (Van Wyk–Grumbach); galactorrhoea<\/li><li>SUFE; school decline<\/li><\/ul>", "dx": "<ul><li><b>TSH ↑, FT4 ↓<\/b> (subclinical: TSH ↑, FT4 normal)<\/li><li><b>Anti-TPO<\/b> / anti-thyroglobulin antibodies<\/li><li>Delayed bone age<\/li><li>Annual TFT screening in Down/Turner<\/li><\/ul>", "rx": "<ul><li><b>Levothyroxine<\/b>; titrate to TSH<\/li><li>Catch-up growth may be incomplete if diagnosed late<\/li><li>Early \"hashitoxicosis\" phase may need short-term β-blocker<\/li><\/ul>", "pearl": ""}, {"name": "Graves disease (hyperthyroidism)", "cat": "pituitary", "exam": true, "what": "<ul><li>Autoimmune: <b>TSH-receptor stimulating antibodies (TRAb)<\/b> → ↑ T4/T3<\/li><li>Adolescent girls most often<\/li><li>Neonatal Graves: transplacental maternal TRAb (transient)<\/li><\/ul>", "cli": "<ul><li>Weight loss despite appetite, heat intolerance, sweating<\/li><li>Tachycardia, tremor, anxiety, poor concentration, <b>declining school work<\/b><\/li><li>Diffuse <b>goitre<\/b> with bruit; eye signs (milder than adults)<\/li><li><b>Accelerated growth, advanced bone age<\/b><\/li><\/ul>", "dx": "<ul><li><b>TSH suppressed<\/b>, FT4/FT3 ↑<\/li><li><b>TRAb positive<\/b><\/li><li>Thyroid USS / uptake scan if unclear<\/li><\/ul>", "rx": "<ul><li><b>Carbimazole<\/b> (titration or block-and-replace) for ~2 years; <b>not PTU<\/b> in children (liver failure)<\/li><li><b>β-blocker<\/b> (propranolol) for symptoms<\/li><li>Relapse: <b>radioiodine<\/b> or total thyroidectomy<\/li><li>Warn: sore throat/fever → urgent FBC (<b>agranulocytosis<\/b>)<\/li><\/ul>", "pearl": ""}, {"name": "Pseudohypoparathyroidism", "cat": "pituitary", "exam": true, "what": "<ul><li><b>End-organ resistance to PTH<\/b><\/li><li>Type 1a: <b>loss-of-function GNAS<\/b> (Gsα) inherited from the <b>mother<\/b> → resistance to PTH, TSH, GHRH, gonadotrophins<\/li><li>Opposite of McCune–Albright (gain-of-function GNAS)<\/li><\/ul>", "cli": "<ul><li>Hypocalcaemia: tetany, cramps, seizures<\/li><li><b>Albright hereditary osteodystrophy<\/b>: short stature, round face, obesity, <b>short 4th/5th metacarpals<\/b>, subcutaneous calcification, learning difficulty<\/li><\/ul>", "dx": "<ul><li><b>Ca ↓, PO₄ ↑, PTH ↑<\/b> (hypopara picture with high PTH)<\/li><li>Normal renal function and magnesium<\/li><li>GNAS testing<\/li><\/ul>", "rx": "<ul><li><b>Calcium + active vitamin D<\/b> (alfacalcidol/calcitriol)<\/li><li>Treat other resistances (e.g. thyroxine)<\/li><li>Monitor urinary calcium<\/li><\/ul>", "pearl": "<b>Pseudo-pseudo<\/b>hypoparathyroidism = the AHO body habitus with <b>normal<\/b> calcium and PTH (GNAS from the <b>father<\/b>)."}, {"name": "Nutritional rickets", "cat": "pituitary", "exam": true, "what": "<ul><li>Defective mineralisation of growing bone from <b>vitamin D<\/b> (± calcium) deficiency<\/li><li>Risks: dark skin, covered clothing, prolonged exclusive breastfeeding without supplement, maternal deficiency<\/li><\/ul>", "cli": "<ul><li>Bowed legs (genu varum) / knock knees, <b>wrist widening<\/b><\/li><li><b>Rachitic rosary<\/b>, Harrison sulcus, frontal bossing, craniotabes, delayed fontanelle closure<\/li><li>Delayed walking, bone pain, poor growth, dental delay<\/li><li>Infants: <b>hypocalcaemic seizures<\/b>, tetany, cardiomyopathy<\/li><\/ul>", "dx": "<ul><li>25-OH vit D ↓, ALP ↑↑, PTH ↑, PO₄ ↓, Ca ↓/N<\/li><li>Wrist/knee X-ray: <b>cupping, fraying, splaying<\/b> of metaphyses<\/li><\/ul>", "rx": "<ul><li><b>Cholecalciferol<\/b> (daily or single high dose) + dietary calcium<\/li><li>IV calcium if symptomatic hypocalcaemia<\/li><li>Prevention: <b>400 IU vit D daily<\/b> in infancy<\/li><\/ul>", "pearl": ""}];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- reveal + nav highlight ---------- */
+if('IntersectionObserver' in window && !RM){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.05});
+  $$('.reveal').forEach(el=>io.observe(el));
+  setTimeout(()=>$$('.reveal').forEach(el=>el.classList.add('in')),4000); // safety net: never leave content hidden
+}
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section.blk').forEach(s=>navIO.observe(s));
+
+/* ---------- 1. cell animation ---------- */
+const STEPS={
+ pep:{col:'#4dd0e1',steps:['Peptide arrives in the blood (free, unbound)','Binds a receptor on the cell surface: it cannot cross the lipid membrane','G-protein / tyrosine kinase releases second messengers (cAMP, IP₃, Ca²⁺)','Enzymes switch on → fast effect within minutes'],
+      cap:'<b>Peptide / amine</b>: stored in vesicles, short half-life (minutes), surface receptor + second messenger. <b>Insulin</b> and GH use tyrosine kinase rather than cAMP.'},
+ ster:{col:'#ff7eb6',steps:['Steroid travels bound to a carrier protein (e.g. SHBG, CBG, TBG)','Lipid-soluble: slips straight through the membrane','Binds its cytoplasmic receptor (Class I, released from heat-shock protein)','Complex enters the nucleus → binds DNA → mRNA → new protein over hours'],
+      cap:'<b>Steroid / thyroxine</b>: made on demand (thyroid hormones are stored), long half-life (hours–days), <b>intracellular</b> receptor that acts as a transcription factor.'}
+};
+let cellMode='pep', anims=[];
+function A(el,frames,opt){const a=el.animate(frames,Object.assign({fill:'forwards',easing:'ease-in-out'},opt));anims.push(a);return a;}
+function T(x,y){return {transform:`translate(${x}px,${y}px)`};}
+function runCell(){
+  anims.forEach(a=>a.cancel());anims=[];
+  const S=STEPS[cellMode], hor=$('#hor');
+  $('#steps').innerHTML=S.steps.map(s=>`<li>${s}</li>`).join('');
+  $('#cellcap').innerHTML=S.cap;
+  hor.setAttribute('fill',S.col);
+  const li=$$('#steps li'); const on=(i,d)=>setTimeout(()=>li.forEach((l,k)=>l.classList.toggle('on',k<=i)),RM?0:d);
+  ['#enz','#crec'].forEach(s=>$(s).style.opacity=.25); $('#msgs').style.opacity=0; $('#msgl').style.opacity=0; $('#prot').style.opacity=0; $('#dna').style.opacity=.5; $('#crecl').style.opacity=.4;
+  const sp=RM?0.001:1;
+  if(cellMode==='pep'){
+    A(hor,[T(20,60),T(70,110),T(84,140)],{duration:1600*sp});
+    on(0,0);on(1,1500);
+    setTimeout(()=>{ $('#msgs').style.opacity=1; $('#msgl').style.opacity=1; on(2,0);
+      const ends=[[200,120],[215,170],[200,222]];
+      $$('#msgs .m').forEach((m,i)=>A(m,[T(118,172),T(...ends[i])],{duration:900*sp,delay:i*120*sp}));
+    },1700*sp);
+    setTimeout(()=>{ A($('#enz'),[{opacity:.25},{opacity:1}],{duration:500*sp}); on(3,0);},2900*sp);
+  } else {
+    A(hor,[T(20,290),T(120,262),T(237,254)],{duration:2000*sp});
+    on(0,0);on(1,900);
+    setTimeout(()=>{A($('#crec'),[{opacity:.25},{opacity:1}],{duration:400*sp});$('#crecl').style.opacity=1;on(2,0);},2000*sp);
+    setTimeout(()=>{A(hor,[T(237,254),T(330,215),T(420,186)],{duration:1500*sp});A($('#crec'),[{opacity:1},{opacity:.25}],{duration:900*sp,delay:300*sp});},2600*sp);
+    setTimeout(()=>{A($('#dna'),[{opacity:.5},{opacity:1}],{duration:400*sp});A($('#prot'),[{opacity:0},{opacity:1}],{duration:700*sp});on(3,0);},4200*sp);
+  }
+}
+$$('#cell .btn').forEach(b=>b.onclick=()=>{ if(b.dataset.h!=='replay'){cellMode=b.dataset.h;$$('#cell .btn').forEach(x=>x.classList.toggle('on',x===b));} runCell();});
+runCell();
+let cellStarted=false;
+if('IntersectionObserver' in window) new IntersectionObserver(es=>{if(es[0].isIntersecting&&!cellStarted){cellStarted=true;runCell();}},{threshold:.3}).observe($('#cell'));
+
+/* ---------- 2. axis simulator ---------- */
+const AXES={
+ cortisol:{label:'Cortisol (HPA)',n:['CRH','ACTH','Adrenal → cortisol']},
+ thyroid:{label:'Thyroid (HPT)',n:['TRH','TSH','Thyroid → T4 / T3']},
+ gonad:{label:'Puberty (HPG)',n:['GnRH (pulsatile)','LH / FSH','Gonads → testosterone / oestradiol']},
+ gh:{label:'Growth (GH)',n:['GHRH (− somatostatin)','GH','Liver → IGF-1']}
+};
+const SC={
+ normal:{label:'Normal',lv:['n','n','n']},
+ primary:{label:'Gland fails',lv:['up','up','down']},
+ pit:{label:'Pituitary fails',lv:['up','down','down']},
+ hyp:{label:'Hypothalamus fails',lv:['down','down','down']},
+ auto:{label:'Gland overactive',lv:['down','down','up']},
+ central:{label:'Central overdrive',lv:['down','up','up']},
+ exo:{label:'Given from outside',lv:['down','down','up'],drug:true},
+ cont:{label:'Continuous GnRH agonist',lv:['up','down','down'],only:'gonad',drug:true}
+};
+const EX={
+ cortisol:{normal:'Cortisol peaks in the early morning (circadian) and rises with stress. Cortisol switches off CRH and ACTH.',
+  primary:'<b>Addison disease</b> or <b>CAH</b>: cortisol ↓ → ACTH ↑↑ → <b>hyperpigmentation</b> (shared POMC/MSH). In CAH, ACTH drive also pushes 17-OHP into androgens.',
+  pit:'<b>Hypopituitarism</b> (craniopharyngioma, septo-optic dysplasia): ACTH ↓, cortisol ↓, <b>no pigmentation</b>. Aldosterone is preserved (renin-driven).',
+  hyp:'<b>Tertiary</b> adrenal insufficiency, e.g. hypothalamic tumour or after long-term steroids suppress CRH. Risk of <b>adrenal crisis</b> if steroids stop suddenly.',
+  auto:'<b>Adrenal tumour</b> (Cushing syndrome): cortisol ↑ suppresses ACTH, so the other adrenal atrophies. <b>Low-dose dexamethasone</b>: no suppression.',
+  central:'<b>Cushing disease</b> (ACTH-secreting pituitary adenoma) or ectopic ACTH: ACTH ↑ and cortisol ↑, pigmentation possible.',
+  exo:'<b>Iatrogenic Cushing</b> (prednisolone): blood glucocorticoid ↑ but ACTH ↓ and own adrenals atrophy. Commonest cause of Cushing in children. <b>Wean slowly.</b>'},
+ thyroid:{normal:'T4 is secreted continuously (t½ ≈ 6–7 days), so one random T4 is a good estimate. TRH also stimulates prolactin.',
+  primary:'<b>Hashimoto</b> or <b>congenital dysgenesis</b>: TSH ↑, FT4 ↓. TSH-based newborn screening catches it. TRH ↑ can raise prolactin → galactorrhoea.',
+  pit:'<b>Central hypothyroidism</b>: TSH low or inappropriately normal, FT4 ↓. <b>Missed by TSH screening.</b> Look for other pituitary deficits.',
+  hyp:'TRH deficiency / hypothalamic disease → <b>central (tertiary) hypothyroidism</b>, same picture as pituitary failure on routine tests.',
+  auto:'<b>Graves</b> (TRAb stimulates the TSH receptor) or toxic nodule: FT4/FT3 ↑, <b>TSH suppressed</b>.',
+  central:'<b>TSH-oma</b> (rare): FT4 ↑ with <b>non-suppressed TSH</b>. Thyroid hormone resistance gives a similar pattern.',
+  exo:'Too much <b>levothyroxine</b>: FT4 ↑, TSH ↓. Over-replacement advances bone age.'},
+ gonad:{normal:'<b>Pulsatile</b> GnRH primes the pituitary → LH/FSH → sex steroids → puberty. Inhibin suppresses FSH only.',
+  primary:'<b>Hypergonadotropic hypogonadism</b>: <b>Turner</b> (45,X), <b>Klinefelter</b> (47,XXY), chemo/radiotherapy, torsion. LH/FSH ↑↑, puberty absent or stalls.',
+  pit:'<b>Hypogonadotropic hypogonadism</b>: hypopituitarism, <b>prolactinoma</b> (PRL suppresses GnRH), craniopharyngioma.',
+  hyp:'<b>Kallmann</b> (GnRH neurons fail to migrate + anosmia) or <b>functional</b>: anorexia, chronic illness, excess training, also CDGP.',
+  auto:'<b>Peripheral (GnRH-independent) precocious puberty</b>: McCune–Albright, Leydig/granulosa tumour, CAH (adrenal androgens), testotoxicosis. LH/FSH suppressed.',
+  central:'<b>Central precocious puberty</b>: early GnRH pulses → LH/FSH ↑ → sex steroids ↑. Girls usually idiopathic; boys often a <b>CNS lesion</b> → MRI.',
+  exo:'Exogenous sex steroids or anabolic steroids: LH/FSH ↓, testes stay <b>small</b>. A clue in peripheral precocious puberty.',
+  cont:'<b>The GnRH paradox</b>: <b>continuous</b> GnRH agonist (triptorelin, leuprorelin) → receptor <b>down-regulation</b> → LH/FSH ↓ → puberty halted. This is the treatment for CPP.'},
+ gh:{normal:'GH is pulsatile, mainly at night in deep sleep. <b>IGF-1</b> (t½ ≈ 20 h) reflects average GH. IGF-1 and somatostatin feed back.',
+  primary:'<b>GH insensitivity</b> (Laron syndrome, GH-receptor defect) or malnutrition/chronic illness: GH ↑, <b>IGF-1 ↓</b>. GH therapy won\'t work.',
+  pit:'<b>GH deficiency</b> (idiopathic, septo-optic dysplasia, post-irradiation): ↓ GH on 2 stimulation tests, ↓ IGF-1, delayed bone age, chubby and short.',
+  hyp:'<b>Psychosocial deprivation</b>: functional GH suppression that <b>recovers</b> with a change of environment. Also hypothalamic tumours/irradiation.',
+  auto:'IGF-1 excess without GH excess is not a real clinical entity. IGF-1 ↑ almost always means GH ↑.',
+  central:'<b>Pituitary gigantism</b> (somatotroph adenoma, McCune–Albright, MEN1): IGF-1 ↑, GH <b>not suppressed on OGTT</b>.',
+  exo:'<b>GH therapy</b>: IGF-1 ↑ (used to titrate dose). Watch for headache/BIH, SUFE, scoliosis, insulin resistance.'}
+};
+let ax='cortisol', sc='normal';
+function renderAxis(){
+  $('#axbtns').innerHTML=Object.entries(AXES).map(([k,v])=>`<button class="btn${k===ax?' on':''}" data-a="${k}">${v.label}</button>`).join('');
+  $('#scbtns').innerHTML=Object.entries(SC).filter(([k,v])=>!v.only||v.only===ax).map(([k,v])=>`<button class="btn${k===sc?' on':''}" data-s="${k}">${v.label}</button>`).join('');
+  $$('#axbtns .btn').forEach(b=>b.onclick=()=>{ax=b.dataset.a; if(SC[sc].only&&SC[sc].only!==ax) sc='normal'; renderAxis();});
+  $$('#scbtns .btn').forEach(b=>b.onclick=()=>{sc=b.dataset.s; renderAxis();});
+  const lv=SC[sc].lv, names=AXES[ax].n, sym={up:'↑',down:'↓',n:'N'};
+  [0,1,2].forEach(i=>{const n=$('#n'+i); n.querySelector('.nm').textContent=names[i]; const l=n.querySelector('.lvl'); l.className='lvl '+lv[i]; l.textContent=sym[lv[i]];
+    n.style.borderColor=lv[i]==='up'?'var(--green)':lv[i]==='down'?'var(--red)':'var(--line)';});
+  // pulses: connector i carries output of node i
+  [0,1].forEach(i=>{const c=$('#c'+i); const k=lv[i]==='up'?4:lv[i]==='n'?2:(i===1&&sc==='cont'?0:1);
+    const spd=lv[i]==='up'?1.0:lv[i]==='n'?1.6:2.6;
+    c.innerHTML=Array.from({length:k},(_,j)=>`<span class="dot" style="--sp:${spd}s;animation-delay:${(j*spd/k).toFixed(2)}s;${lv[i]==='down'?'opacity:.4;':''}"></span>`).join('');});
+  const fl=lv[2]==='up'?4:lv[2]==='n'?2:1, fsp=lv[2]==='up'?1.4:lv[2]==='n'?2.2:3.2;
+  $('#fb').innerHTML='<span>−</span>'+Array.from({length:fl},(_,j)=>`<i class="fdot" style="--fsp:${fsp}s;animation-delay:${(j*fsp/fl).toFixed(2)}s"></i>`).join('');
+  $('#drug').style.display=SC[sc].drug?'block':'none';
+  $('#drug').textContent=sc==='cont'?'💉 continuous GnRH agonist acting on the pituitary':'💊 hormone given from outside: blood level ↑, own gland suppressed';
+  $('#axcap').innerHTML=`<b>${AXES[ax].label} · ${SC[sc].label}</b><br>${EX[ax][sc]||''}`;
+}
+renderAxis();
+
+/* ---------- 3. growth chart ---------- */
+const AG=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+const MEAN=[87,95.5,103,110,116.5,122.5,128,133.5,139,144,149.5,156,163,169,173,175.5,176.5];
+const SDV=[3.3,3.7,4.1,4.5,4.9,5.3,5.6,5.9,6.2,6.6,7.0,7.5,7.6,7.2,6.8,6.6,6.5];
+const ip=(arr,a)=>{if(a<=2)return arr[0];if(a>=18)return arr[16];const i=Math.floor(a-2),f=a-2-i;return arr[i]+(arr[i+1]-arr[i])*f;};
+const X=a=>60+(a-2)/16*550, Y=h=>375-(h-75)/120*350;
+const H=(a,z)=>ip(MEAN,a)+z*ip(SDV,a);
+const lerpZ=(pts,a)=>{for(let i=0;i<pts.length-1;i++){const[a1,z1]=pts[i],[a2,z2]=pts[i+1];if(a>=a1&&a<=a2)return z1+(z2-z1)*(a-a1)/(a2-a1);}return pts[pts.length-1][1];};
+const GP={
+ fam:{label:'Familial short stature',z:[[2,-2.2],[18,-2.2]],ba:[],mph:[-2.2,1.2],
+  cap:'<b>Familial short stature</b>: follows a low centile <b>parallel</b> to the lines, within the mid-parental target range. Normal velocity, <b>bone age = age</b>, normal puberty. Final height short but expected. Reassure.'},
+ cdgp:{label:'Constitutional delay',z:[[2,-1.3],[8,-1.7],[11,-2.0],[14,-2.7],[16,-1.6],[18,-0.9]],ba:[[12,-2]],mph:[-0.8,1.2],
+  cap:'<b>Constitutional delay (CDGP)</b>: drifts down as peers enter puberty (12–14 y), then a <b>late spurt</b> catches up. <b>Bone age delayed</b>, so there is growth left. Family history of late puberty. Final height <b>normal</b> (within target).'},
+ endo:{label:'GHD / hypothyroid',z:[[2,-0.3],[4,-0.3],[10,-3.0],[11,-2.8],[14,-1.8],[18,-1.2]],ba:[[10,-3]],rx:10,mph:[-0.3,1.2],
+  cap:'<b>Endocrine (GHD, hypothyroidism, Cushing)</b>: height <b>crosses centiles downwards</b> while <b>weight is preserved</b> (short &amp; chubby). <b>Markedly delayed bone age.</b> ● = treatment starts → catch-up (may be incomplete if late).'},
+ chronic:{label:'Chronic illness (e.g. Crohn\'s)',z:[[2,0.2],[8,0.2],[13,-1.8],[15,-1.4],[18,-0.8]],ba:[[13,-2]],rx:13,mph:[0,1.2],
+  cap:'<b>Chronic illness / undernutrition</b> (Crohn\'s, coeliac, CKD): <b>weight falls first and more</b> than height, puberty delayed, bone age delayed. Growth failure can be the <b>only sign</b> of Crohn\'s. ● = diagnosis &amp; treatment.'},
+ pp:{label:'Precocious puberty',z:[[2,0],[6,0],[9,2.0],[12,0.6],[14,-0.8],[18,-1.5]],ba:[[9,+3]],mph:[0,1.2],
+  cap:'<b>Precocious puberty</b>: early growth spurt makes the child <b>tall now</b> with <b>advanced bone age</b>, but early epiphyseal fusion stops growth sooner → <b>short final height</b>. GnRH agonist (CPP) protects height.'}
+};
+let gk='fam';
+function drawGrowth(){
+  const svg=$('#gchart'); const zs=[[-2.67,'0.4'],[-2.05,'2'],[-1.34,'9'],[-0.67,'25'],[0,'50'],[0.67,'75'],[1.34,'91'],[2.05,'98'],[2.67,'99.6']];
+  let s='';
+  for(let h=80;h<=190;h+=10){s+=`<line x1="60" x2="610" y1="${Y(h)}" y2="${Y(h)}" stroke="#1f2a47"/><text class="ax" x="52" y="${Y(h)+4}" text-anchor="end">${h}</text>`;}
+  for(let a=2;a<=18;a+=2){s+=`<line y1="25" y2="375" x1="${X(a)}" x2="${X(a)}" stroke="#1f2a47"/><text class="ax" x="${X(a)}" y="392" text-anchor="middle">${a}</text>`;}
+  s+=`<text class="ax" x="335" y="410" text-anchor="middle">age (years)</text><text class="ax" x="14" y="200" transform="rotate(-90 14 200)" text-anchor="middle">height (cm)</text>`;
+  const G=GP[gk];
+  // target range at 18
+  const t1=Y(H(18,G.mph[0]+G.mph[1])),t2=Y(H(18,G.mph[0]-G.mph[1]));
+  s+=`<rect x="614" y="${t1}" width="10" height="${t2-t1}" rx="3" fill="rgba(179,157,255,.5)"/><text class="lab" x="619" y="${t1-5}" text-anchor="middle" fill="#b39dff">MPH</text>`;
+  zs.forEach(([z,l])=>{let d='';for(let a=2;a<=18.001;a+=0.25)d+=(a===2?'M':'L')+X(a).toFixed(1)+' '+Y(H(a,z)).toFixed(1);
+    s+=`<path class="cl${z===0?' mid':''}" d="${d}"/><text class="lab" x="606" y="${Y(H(18,z))-2}" text-anchor="end">${l}</text>`;});
+  let d='';for(let a=2;a<=18.001;a+=0.25)d+=(a===2?'M':'L')+X(a).toFixed(1)+' '+Y(H(a,lerpZ(G.z,a))).toFixed(1);
+  s+=`<path id="gpath" d="${d}"/>`;
+  for(let a=2;a<=18;a++)s+=`<circle class="gdot" data-a="${a}" r="4" cx="${X(a)}" cy="${Y(H(a,lerpZ(G.z,a)))}" opacity="0"/>`;
+  (G.ba||[]).forEach(([a,off])=>{const x=X(a+off),y=Y(H(a,lerpZ(G.z,a)));s+=`<g class="bax" opacity="0" data-a="${a}"><path d="M${x-6} ${y-6} L${x+6} ${y+6} M${x+6} ${y-6} L${x-6} ${y+6}"/><line x1="${x}" x2="${X(a)}" y1="${y}" y2="${y}" stroke-dasharray="3 3"/></g>`;});
+  if(G.rx){const x=X(G.rx),y=Y(H(G.rx,lerpZ(G.z,G.rx)));s+=`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="#fff" stroke-width="2" class="rxm" opacity="0" data-a="${G.rx}"/>`;}
+  svg.innerHTML=s;
+  const p=$('#gpath'),L=p.getTotalLength();
+  p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+  const dur=RM?1:3200;
+  p.getBoundingClientRect();
+  p.style.transition=`stroke-dashoffset ${dur}ms linear`;p.style.strokeDashoffset=0;
+  $$('#gchart [data-a]').forEach(el=>{const a=+el.dataset.a;setTimeout(()=>el.setAttribute('opacity',1),RM?0:(a-2)/16*dur);});
+  $('#gcap').innerHTML=G.cap;
+  $('#gbtns').innerHTML=Object.entries(GP).map(([k,v])=>`<button class="btn${k===gk?' on':''}" data-g="${k}">${v.label}</button>`).join('');
+  $$('#gbtns .btn').forEach(b=>b.onclick=()=>{gk=b.dataset.g;drawGrowth();});
+}
+drawGrowth();
+let gStarted=false;
+if('IntersectionObserver' in window) new IntersectionObserver(es=>{if(es[0].isIntersecting&&!gStarted){gStarted=true;drawGrowth();}},{threshold:.25}).observe($('#gchart'));
+
+/* ---------- 4. puberty slider ---------- */
+const MSG=[['Breast bud (B2)',8.5,12.5],['Pubic hair',9,13],['Peak height spurt',10.5,13.5],['Menarche',11,14.5],['Adult (B5)',13,17]];
+const MSB=[['Testes > 4 mL (G2)',9,14],['Pubic hair',10,14],['Penis growth',10.5,14.5],['Peak height spurt',12.5,15.5],['Voice breaks',13,15.5],['Facial hair',14,17.5],['Adult (G5)',14,18]];
+const GH=[86,95,102,109,115.5,121.5,127,132.5,138,144,150.5,156,159.5,161.5,162.5,163,163];
+const pctA=a=>((a-6)/12*100).toFixed(1)+'%';
+function msHTML(list){return list.map(([t,s,e])=>`<div class="ms" data-s="${s}" data-e="${e}"><span class="t">${t}</span><div class="track"><div class="rg" style="left:${pctA(s)};width:calc(${pctA(e)} - ${pctA(s)})"></div><div class="mk"></div></div></div>`).join('');}
+$('#msg').innerHTML=msHTML(MSG);$('#msb').innerHTML=msHTML(MSB);
+function person(col,h,fem){const s=h/180;return `<svg width="70" height="${Math.round(120*s/0.98)}" viewBox="0 0 70 120" preserveAspectRatio="xMidYMax meet" style="transition:height .2s"><circle cx="35" cy="16" r="12" fill="${col}"/><path d="M${fem?'17 112 L22 60 Q20 36 35 34 Q50 36 48 60 L53 112':'20 112 L22 60 Q20 36 35 34 Q50 36 48 60 L50 112'} Z" fill="${col}" opacity=".85"/></svg>`;}
+function upd(){
+  const a=+$('#age').value; $('#ageo').textContent=(a%1?a.toFixed(1):a)+' y';
+  $$('.ms').forEach(m=>{const s=+m.dataset.s,e=+m.dataset.e;m.classList.toggle('now',a>=s&&a<=e);m.classList.toggle('done',a>e);m.querySelector('.mk').style.left=pctA(a);});
+  $('#figg').innerHTML=person('#ff7eb6',ip(GH,a),true);$('#figb').innerHTML=person('#7aa7ff',ip(MEAN,a),false);
+  const g=$('#alg'),b=$('#alb');
+  g.className='alert';b.className='alert';
+  if(a<8){g.className='alert red show';g.innerHTML='Signs of puberty now = <b>precocious</b> (girls &lt; 8 y). Usually idiopathic central.';}
+  else if(a>=14){g.className='alert red show';g.innerHTML='No breast development by 14 y = <b>delayed puberty</b>. Karyotype (Turner)!';}
+  else {g.className='alert ok show';g.innerHTML='Normal window for onset of puberty in girls (8–13 y).';}
+  if(a<9){b.className='alert red show';b.innerHTML='Signs of puberty now = <b>precocious</b> (boys &lt; 9 y). Often pathological → MRI.';}
+  else if(a>=14){b.className='alert red show';b.innerHTML='No testicular enlargement by 14–15 y = <b>delayed puberty</b>. Usually CDGP; exclude chronic disease, Klinefelter, Kallmann.';}
+  else {b.className='alert ok show';b.innerHTML='Normal window for onset of puberty in boys (9–14 y).';}
+}
+$('#age').oninput=upd;upd();
+
+/* ---------- 5. flowchart stepper ---------- */
+const FLOWS={
+ short:{label:'Short stature',start:'q1',nodes:{
+  q1:{q:'Short child: measured accurately and plotted. Are the body proportions normal?',o:[['Disproportionate (short limbs or short back)','r_dys'],['Proportionate','q2'],['Dysmorphic features','r_syn']]},
+  q2:{q:'What is the height velocity?',o:[['Normal: following a centile','q3'],['Low: crossing centiles downwards','q4']]},
+  q3:{q:'Bone age and family history?',o:[['Bone age = age, within mid-parental range','r_fam'],['Bone age delayed, family history of late puberty','r_cdgp'],['Short since birth (SGA)','r_sga']]},
+  q4:{q:'Compare weight with height centile',o:[['Weight preserved: short and chubby','r_endo'],['Weight lower than height: thin','r_chronic']]},
+  r_dys:{r:'Skeletal dysplasia',t:'Short limbs → achondroplasia/hypochondroplasia. Short back → mucopolysaccharidosis, SED. Skeletal survey.',d:'Achondroplasia'},
+  r_syn:{r:'Syndromic short stature',t:'Karyotype every short girl (Turner). Consider Noonan, Prader–Willi, Down, Russell–Silver.',d:'Turner'},
+  r_fam:{r:'Familial short stature',t:'Normal variant. Reassure; final height matches parents.'},
+  r_cdgp:{r:'Constitutional delay of growth & puberty',t:'Normal variant: late puberty, normal final height. Reassure; short course of sex steroid if distressed.'},
+  r_sga:{r:'SGA / IUGR ± Russell–Silver',t:'No catch-up by 4 y → GH is a NICE indication.',d:'Russell'},
+  r_endo:{r:'Endocrine cause',t:'TFTs (hypothyroidism), IGF-1 + GH stimulation tests (GHD), urinary free cortisol / dexamethasone test (Cushing).',d:'Growth hormone deficiency'},
+  r_chronic:{r:'Chronic illness / nutrition / psychosocial',t:'Coeliac serology, FBC, CRP/ESR, calprotectin, U&E. Consider neglect.',d:'Chronic illness'}}},
+ pp:{label:'Early puberty',start:'q1',nodes:{
+  q1:{q:'Girl < 8 y or boy < 9 y with pubertal signs. Which signs?',o:[['Breast only, toddler, no growth spurt','r_the'],['Pubic hair / body odour only, normal growth','r_adr'],['Progressive puberty with growth spurt and advanced bone age','q2']]},
+  q2:{q:'LH / FSH (basal ± GnRH stimulation test)?',o:[['LH pubertal / rises','r_cpp'],['LH / FSH suppressed','q3']]},
+  q3:{q:'Peripheral cause. What else do you find?',o:[['Virilisation, small testes, 17-OHP ↑','r_cah'],['Girl: café-au-lait, ovarian cysts, vaginal bleeding','r_mas'],['Boy: one enlarged testis','r_ley'],['β-hCG raised','r_hcg']]},
+  r_the:{r:'Premature thelarche',t:'Benign, usually regresses. Review growth for progression.',d:'Premature thelarche'},
+  r_adr:{r:'Premature adrenarche',t:'DHEAS mildly ↑. Check 17-OHP to exclude non-classic CAH.',d:'Premature adrenarche'},
+  r_cpp:{r:'Central precocious puberty',t:'MRI brain (all boys; young girls). GnRH agonist.',d:'Central precocious'},
+  r_cah:{r:'Congenital adrenal hyperplasia (or adrenal tumour)',t:'17-OHP ↑ → CAH. Very high DHEAS + rapid virilisation → adrenal tumour.',d:'Congenital adrenal'},
+  r_mas:{r:'McCune–Albright syndrome',t:'Activating GNAS. Treat with aromatase inhibitor, not GnRH agonist.',d:'McCune'},
+  r_ley:{r:'Leydig cell tumour',t:'Unilateral testicular enlargement → testicular USS, surgery.'},
+  r_hcg:{r:'hCG-secreting germ cell tumour',t:'hCG acts like LH on Leydig cells (boys). Image brain/chest/abdomen.'}}},
+ dp:{label:'Delayed puberty',start:'q1',nodes:{
+  q1:{q:'No pubertal signs by 14 y (girl) / 15 y (boy). LH and FSH?',o:[['High (gonadal failure)','q2'],['Low or normal','q3']]},
+  q2:{q:'Karyotype?',o:[['45,X','r_tur'],['47,XXY','r_kli'],['Normal','r_gon']]},
+  q3:{q:'What does the history point to?',o:[['Well, delayed bone age, parent was late','r_cdgp'],['Thin, unwell, athlete or anorexia','r_fun'],['Cannot smell','r_kal'],['Headache, visual field loss, polyuria','r_cra']]},
+  r_tur:{r:'Turner syndrome',t:'GH + oestrogen induction; cardiac and renal screening.',d:'Turner'},
+  r_kli:{r:'Klinefelter syndrome',t:'Testosterone replacement from puberty.',d:'Klinefelter'},
+  r_gon:{r:'Acquired gonadal damage',t:'Chemotherapy, radiotherapy, torsion, autoimmune. Replace sex steroids.'},
+  r_cdgp:{r:'Constitutional delay (CDGP)',t:'Most common in boys. Reassure; oxandrolone or low-dose testosterone.'},
+  r_fun:{r:'Functional hypogonadotropic hypogonadism',t:'Chronic disease, anorexia, excess exercise, hypothyroidism, hyperprolactinaemia. Treat the cause.'},
+  r_kal:{r:'Kallmann syndrome',t:'Hypogonadotropic hypogonadism + anosmia.',d:'Kallmann'},
+  r_cra:{r:'Pituitary tumour, e.g. craniopharyngioma',t:'MRI, visual fields, full pituitary function.',d:'Craniopharyngioma'}}},
+ poly:{label:'Polyuria / polydipsia',start:'q1',nodes:{
+  q1:{q:'Polyuria. Glucose, Ca, K, renal function normal? Paired morning serum and urine osmolality:',o:[['Urine concentrated (> 750 mOsm/kg)','r_no'],['Serum Na/osmolality high with dilute urine','q3'],['Equivocal → water deprivation test','q2']]},
+  q2:{q:'During water deprivation, the urine…',o:[['Concentrates','r_pp'],['Stays dilute → give desmopressin','q3']]},
+  q3:{q:'After desmopressin, the urine…',o:[['Concentrates','r_cdi'],['Stays dilute','r_ndi']]},
+  r_no:{r:'Diabetes insipidus excluded',t:'Look again at fluid intake and other causes.'},
+  r_pp:{r:'Primary (habitual) polydipsia',t:'Gradual fluid reduction, behavioural approach.'},
+  r_cdi:{r:'Central (cranial) diabetes insipidus',t:'MRI pituitary. Desmopressin.',d:'Central (cranial)'},
+  r_ndi:{r:'Nephrogenic diabetes insipidus',t:'X-linked AVPR2 / aquaporin-2, or lithium/hypercalcaemia. Thiazide, low solute diet.',d:'Nephrogenic'}}}
+};
+let fk='short', fcur, fpath=[];
+function renderFlow(){
+  $('#fbtns').innerHTML=Object.entries(FLOWS).map(([k,v])=>`<button class="btn${k===fk?' on':''}" data-f="${k}">${v.label}</button>`).join('');
+  $$('#fbtns .btn').forEach(b=>b.onclick=()=>{fk=b.dataset.f;fcur=FLOWS[fk].start;fpath=[];renderFlow();});
+  const F=FLOWS[fk], n=F.nodes[fcur];
+  $('#trail').innerHTML=fpath.map(p=>`<span>${p}</span>`).join('');
+  if(n.q){
+    $('#qwrap').innerHTML=`<div class="qcard"><h4>${n.q}</h4><div class="opts">${n.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div></div>`;
+    $$('#qwrap .opt').forEach(b=>b.onclick=()=>{const o=n.o[+b.dataset.i];fpath.push(o[0]);fcur=o[1];renderFlow();});
+  } else {
+    const dz=n.d?DISEASES.find(x=>x.name.includes(n.d)):null;
+    $('#qwrap').innerHTML=`<div class="qcard res"><div class="eyebrow">Diagnosis</div><h4>${n.r}</h4><p>${n.t}</p><div class="btns">${dz?`<button class="btn on" id="fopen">Open full scheme</button>`:''}<button class="btn" id="frest">↻ Start again</button></div></div>`;
+    if(dz)$('#fopen').onclick=()=>openD(dz);
+    $('#frest').onclick=()=>{fcur=F.start;fpath=[];renderFlow();};
+  }
+}
+fcur=FLOWS[fk].start;renderFlow();
+
+/* ---------- 6. explorer ---------- */
+const CATS={all:'All',growth:'Growth',puberty:'Puberty & adrenal',pituitary:'Pituitary, thyroid & bone'};
+let xc='all';
+const strip=h=>h.replace(/<[^>]+>/g,'');
+function renderX(){
+  $('#xbtns').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="btn${k===xc?' on':''}" data-c="${k}">${v}</button>`).join('')+`<button class="btn" data-c="exam">Exam ★</button>`;
+  $$('#xbtns .btn').forEach(b=>b.onclick=()=>{xc=b.dataset.c;renderX();});
+  if(xc==='exam')$$('#xbtns .btn').forEach(b=>b.classList.toggle('on',b.dataset.c==='exam'));
+  const q=$('#xq').value.toLowerCase().trim();
+  const list=DISEASES.map((d,i)=>[d,i]).filter(([d])=>(xc==='all'||(xc==='exam'?d.exam:d.cat===xc))&&(!q||(d.name+strip(d.what+d.cli+d.dx+d.rx)).toLowerCase().includes(q)));
+  $('#xcards').innerHTML=list.length?list.map(([d,i])=>{const first=strip((d.what.match(/<li>(.*?)<\/li>/)||['',''])[1]);
+    return `<div class="flip" data-i="${i}"><div class="inner"><div class="face front"><span class="cat c-${d.cat}">${CATS[d.cat]}</span><h4>${d.name}</h4>${d.exam?'<span class="ex">EXAM</span>':''}</div><div class="face back"><span>${first}</span><button class="open" data-i="${i}">Open scheme →</button></div></div></div>`;}).join(''):'<p style="color:var(--muted)">No match.</p>';
+  $$('#xcards .flip').forEach(f=>f.onclick=e=>{ if(e.target.classList.contains('open')){openD(DISEASES[+e.target.dataset.i]);return;} if(matchMedia('(hover:none)').matches)f.classList.toggle('f');});
+}
+$('#xq').oninput=renderX;renderX();
+const STG=[['what','What it is','#7aa7ff'],['cli','Clinical picture','#ffc15e'],['dx','Diagnosis','#4dd0e1'],['rx','Treatment','#6fe3a1']];
+function openD(d){
+  $('#mt').textContent=d.name;
+  $('#ms').innerHTML=STG.map(([k,t,c],i)=>`<div class="st" style="--c:${c};animation-delay:${i*0.18}s"><h5>${t}</h5>${d[k]||''}</div>`).join('');
+  $('#mp').innerHTML=d.pearl?`<div class="mpearl"><b style="color:var(--amber)">Pearl:</b> ${d.pearl}</div>`:'';
+  $('#modal').classList.add('show');document.body.style.overflow='hidden';
+}
+function closeD(){$('#modal').classList.remove('show');document.body.style.overflow='';}
+$('#mclose').onclick=closeD;$('#modal').onclick=e=>{if(e.target.id==='modal')closeD();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+
+/* ---------- 7. flashcards ---------- */
+let FC=[
+['Which hormones use <b>cAMP</b>?','<b>FLAT ChAMPs CHuGG</b><br>FSH, LH, ACTH, TSH, CRH, hCG, ADH (V₂), MSH, PTH, calcitonin, histamine (H₂), glucagon, GHRH'],
+['Mnemonic for the <b>IP₃</b> pathway?','<b>GOAT HAG</b>: GnRH, oxytocin, ADH (V₁), TRH, histamine (H₁), angiotensin II, gastrin'],
+['Mnemonic for <b>intracellular</b> receptors?','<b>PET CAT on TV</b>: progesterone, oestrogen, testosterone, cortisol, aldosterone, T₃/T₄, vitamin D'],
+['Mnemonic for <b>JAK/STAT</b> (non-receptor tyrosine kinase)?','<b>PIGGLET</b>: prolactin, immunomodulators, GH, G-CSF, erythropoietin, thrombopoietin'],
+['The only anterior pituitary hormone under <b>inhibitory</b> control?','<b>Prolactin</b>: tonically inhibited by dopamine'],
+['Inhibin suppresses…?','<b>FSH</b> (not LH)'],
+['Why measure <b>IGF-1</b> rather than a random GH?','GH is pulsatile and nocturnal. IGF-1 has t½ ≈ 20 h, so it reflects overall GH secretion'],
+['Test of choice for suspected hormone <b>excess</b>?','A <b>suppression</b> test, e.g. dexamethasone suppression for Cushing'],
+['Contribution to final height: fetal / infant / childhood / puberty?','<b>30% / 15% / 40% / 15%</b>'],
+['Mid-parental height formula?','(Father + mother) ÷ 2 <b>+ 7 cm boy / − 7 cm girl</b>; target range ≈ ± 8.5 cm'],
+['Short stature definition, and who must be assessed?','Height &lt; <b>2nd centile</b> (−2 SD). Everyone &lt; <b>0.4th</b> (4 in 1000) should be assessed'],
+['First sign of puberty in girls and in boys?','Girls: <b>breast bud</b> · Boys: <b>testicular volume &gt; 4 mL</b>'],
+['When does menarche occur, and how much growth is left?','~<b>2.5 years</b> after puberty starts; only ~<b>5 cm</b> left'],
+['Precocious and delayed puberty age cut-offs?','Precocious: <b>&lt; 8 y girls, &lt; 9 y boys</b><br>Delayed: no signs by <b>14 y girls, 15 y boys</b>'],
+['Commonest cause of delayed puberty in boys?','<b>Constitutional delay of growth and puberty</b>'],
+['Precocious puberty in girls vs boys?','Girls: usually <b>idiopathic</b> (normal puberty, early)<br>Boys (central): often <b>pathological</b> → MRI brain'],
+['Causes of <b>delayed</b> bone age?','Hypothyroid, GHD, ↑cortisol, CDGP, chronic disease, malnutrition, emotional deprivation, Turner, delayed puberty'],
+['Causes of <b>advanced</b> bone age?','Precocious puberty / ↑ sex steroids (CAH), hyperthyroidism, obesity, Sotos, Weaver'],
+['NICE indications for GH therapy?','GHD, Turner, SHOX deficiency, Prader–Willi, chronic renal insufficiency, SGA without catch-up by 4 y'],
+['10-day-old boy, vomiting, Na 122, K 7.0?','<b>Salt-losing CAH</b> (21-hydroxylase). Send 17-OHP; give hydrocortisone + fluids now'],
+['McCune–Albright triad?','Peripheral precocious puberty · café-au-lait (<b>coast of Maine</b>) · polyostotic fibrous dysplasia. <b>Activating GNAS</b>'],
+['Pseudohypoparathyroidism biochemistry?','Ca ↓, PO₄ ↑, <b>PTH ↑</b>. AHO: short 4th/5th metacarpals, round face, short'],
+['Urine concentrates only <b>after desmopressin</b>?','<b>Central (cranial) diabetes insipidus</b>'],
+['SIADH criteria?','Na ↓, serum osm ↓, urine osm &gt; 100, urine Na &gt; 30, <b>euvolaemic</b>, normal thyroid/adrenal'],
+['Emergency hydrocortisone doses in adrenal crisis?','<b>25 mg</b> &lt; 1 y · <b>50 mg</b> 1–5 y · <b>100 mg</b> ≥ 6 y (IV/IM)'],
+['Pubertal gynaecomastia: how common, and what to do?','~<b>75%</b> of boys; most regress within <b>2 years</b>. Reassure'],
+['Lens dislocation: Marfan vs homocystinuria?','Marfan: <b>upward</b>, normal IQ · Homocystinuria: <b>downward</b>, learning difficulty, thrombosis'],
+['Weight falls before height: think…?','<b>Chronic illness / undernutrition</b>. Height falls with weight preserved → <b>endocrine</b>']
+];
+let fi=0;
+function showFC(){const c=$('#fc');c.classList.remove('f');setTimeout(()=>{$('#fcq').innerHTML='<div>'+FC[fi][0]+'</div>';$('#fca').innerHTML='<div>'+FC[fi][1]+'</div>';},c.classList.contains('f')?300:0);$('#fcn').textContent=(fi+1)+' / '+FC.length;}
+$('#fc').onclick=()=>$('#fc').classList.toggle('f');
+$('#fcp').onclick=()=>{fi=(fi-1+FC.length)%FC.length;showFC();};
+$('#fcnx').onclick=()=>{fi=(fi+1)%FC.length;showFC();};
+$('#fcs').onclick=()=>{for(let i=FC.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[FC[i],FC[j]]=[FC[j],FC[i]];}fi=0;showFC();};
+showFC();
+
+/* ---------- 8. quiz ---------- */
+const QZ=[
+['A 15-year-old boy is short and teased at school. Pubic hair stage 1, testes 4 mL, bone age delayed by 18 months. His father kept growing after leaving school. Most likely diagnosis?',['Growth hormone deficiency','Constitutional delay of growth and puberty','Klinefelter syndrome','Familial short stature','Hypothyroidism'],1,'Well boy, family history of late puberty, delayed bone age → CDGP (Case history 12.5). Familial short stature has a normal bone age.'],
+['A 3-week-old boy presents with vomiting and shock. Na 124, K 7.1, glucose 2.1. Which test confirms the most likely diagnosis?',['TSH','Serum 17-hydroxyprogesterone','Karyotype','Plasma renin','Cortisol day curve'],1,'Salt-losing 21-hydroxylase CAH: 17-OHP ↑↑. Boys have normal genitalia, so they present with a crisis at 1–3 weeks. Treat first: hydrocortisone + fluids.'],
+['Which hormone acts mainly through an intracellular (nuclear) receptor?',['Insulin','Growth hormone','Cortisol','ADH','Glucagon'],2,'Steroids and thyroid hormones are lipid-soluble → intracellular receptors (PET CAT on TV). Insulin and GH use tyrosine kinase; ADH and glucagon use GPCRs.'],
+['A 6-year-old girl has breast development, recurrent vaginal bleeding and large irregular café-au-lait patches. LH and FSH are suppressed. Best treatment for her puberty?',['GnRH agonist','Aromatase inhibitor (letrozole)','Hydrocortisone','Reassurance only','Cyproterone'],1,'McCune–Albright = GnRH-independent puberty, so a GnRH agonist will not work. Block oestrogen with an aromatase inhibitor or tamoxifen.'],
+['A 10-year-old boy\'s height has fallen from the 50th to the 9th centile over 3 years while his weight rose to the 91st. Most appropriate next step?',['Dietary advice for obesity','Thyroid function tests and screen for cortisol excess','Reassure: familial pattern','Coeliac serology only','Karyotype'],1,'Simple obesity makes children tall. Falling height with weight gain → endocrine (hypothyroidism, Cushing, GHD).'],
+['Water deprivation: the urine stays dilute. After desmopressin, urine osmolality rises markedly. Diagnosis?',['Primary polydipsia','Nephrogenic DI','Central DI','SIADH','Diabetes mellitus'],2,'The kidneys respond to ADH but the patient lacks it → central (cranial) DI. Nephrogenic DI does not respond to desmopressin.'],
+['Which single blood test best reflects overall GH secretion?',['Random GH','Morning GH','IGF-1','Glucose','Prolactin'],2,'GH is pulsatile and nocturnal. IGF-1 has a long half-life (~20 h) and is a good index of GH secretion.'],
+['A 12-year-old girl is short, has a webbed neck and no breast development. First investigation?',['IGF-1','Karyotype','Bone age only','MRI pituitary','Pelvic ultrasound'],1,'Turner syndrome: karyotype every unexplained short girl. FSH/LH will be raised.'],
+['Father 180 cm, mother 160 cm. What is the mid-parental height for their son?',['170 cm','173 cm','177 cm','180 cm','184 cm'],2,'(180 + 160) ÷ 2 = 170, then + 7 cm for a boy = 177 cm (target range ≈ ± 8.5 cm).']
+];
+function renderQuiz(){
+  $('#qz').innerHTML=QZ.map((q,i)=>`<div class="qq" data-q="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div><div class="why">${q[3]}</div></div>`).join('');
+  $$('.qq').forEach(el=>{const q=QZ[+el.dataset.q];el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(el.classList.contains('done'))return;el.classList.add('done');const j=+b.dataset.j;
+    el.querySelectorAll('.opt')[q[2]].classList.add('right');if(j!==q[2])b.classList.add('wrong');el.dataset.ok=j===q[2]?1:0;score();});});
+  score();
+}
+function score(){const d=$$('.qq.done');const ok=d.filter(e=>e.dataset.ok==='1').length;$('#score').textContent=d.length?`Score: ${ok} / ${d.length}`:'';}
+$('#qreset').onclick=renderQuiz;renderQuiz();
+</script>
+</body>
+</html>
